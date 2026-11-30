@@ -17,7 +17,7 @@ git-commits-since(1) -- Show commit logs since some date
 
   -r, --ref &lt;ref&gt;
 
-  Show commits since the given ref (tag, branch, or commit). When specified, the command uses `ref..HEAD` instead of date-based filtering.
+  Show commits since the given ref (tag, branch, or commit). When specified, the command uses `ref..HEAD` instead of date-based filtering. Cannot be combined with &lt;date&gt;.
 
 ## EXAMPLES
 

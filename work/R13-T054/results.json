@@ -1,0 +1,209 @@
+{
+  "task_id": "R13-T054",
+  "command": "git-commits-since",
+  "timestamp_utc": "2026-11-30T19:06:34.543786+00:00",
+  "tool_versions": {
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "bats": "Bats 1.14.0",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.15.2"
+  },
+  "bats": {
+    "command": "bats ./tests/git-commits-since.bats",
+    "exit_code": 0,
+    "test_count": 5,
+    "tests": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "lists commits since a quoted date inside a path containing spaces"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "lists commits since --ref without affecting unrelated files"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "preserves wildcard argument boundary with --ref and rejects bad revision"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "preserves wildcard argument without shell expansion into filenames"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "rejects missing --ref argument and mutually exclusive --ref with date"
+      }
+    ],
+    "passed": true,
+    "stdout": "1..5\nok 1 lists commits since a quoted date inside a path containing spaces\nok 2 lists commits since --ref without affecting unrelated files\nok 3 preserves wildcard argument boundary with --ref and rejects bad revision\nok 4 preserves wildcard argument without shell expansion into filenames\nok 5 rejects missing --ref argument and mutually exclusive --ref with date\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "quoted_date_in_path_with_spaces",
+      "kind": "success",
+      "args": [
+        "git",
+        "commits-since",
+        "1 week ago"
+      ],
+      "cwd": "/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmpgow0s8nd/repo with spaces",
+      "expected": {
+        "exit_code": 0,
+        "contains": [
+          "Commit A",
+          "Commit B",
+          "Commit C"
+        ],
+        "files_unchanged": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "ab43da9 Test User - Commit C\n3d81f0a Test User - Commit B\need9f93 Test User - Commit A\n",
+        "stderr": ""
+      },
+      "before_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "after_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "ref_main_lists_only_topic_commit",
+      "kind": "success",
+      "args": [
+        "git",
+        "commits-since",
+        "--ref",
+        "main"
+      ],
+      "cwd": "/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmpgow0s8nd/repo with spaces",
+      "expected": {
+        "exit_code": 0,
+        "contains": [
+          "Commit C"
+        ],
+        "excludes": [
+          "Commit A",
+          "Commit B"
+        ]
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "ab43da9 Test User - Commit C\n",
+        "stderr": ""
+      },
+      "before_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "after_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "wildcard_ref_preserves_boundary_and_rejects_bad_revision",
+      "kind": "failure",
+      "args": [
+        "git",
+        "commits-since",
+        "--ref",
+        "*"
+      ],
+      "cwd": "/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmpgow0s8nd/repo with spaces",
+      "expected": {
+        "exit_code_nonzero": true,
+        "stderr_contains": "bad revision '*..HEAD'",
+        "files_unchanged": true
+      },
+      "actual": {
+        "exit_code": 128,
+        "stdout": "",
+        "stderr": "fatal: bad revision '*..HEAD'\n"
+      },
+      "before_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "after_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "mutually_exclusive_ref_and_date_rejected",
+      "kind": "failure",
+      "args": [
+        "git",
+        "commits-since",
+        "--ref",
+        "main",
+        "yesterday"
+      ],
+      "cwd": "/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmpgow0s8nd/repo with spaces",
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "mutually exclusive",
+        "files_unchanged": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: '--ref <ref>' and '<date>' are mutually exclusive\n"
+      },
+      "before_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "after_state": {
+        "files": {
+          "file with spaces.txt": "commit C\n",
+          "star*.txt": "literal star\n",
+          "unrelated.txt": "keep me untouched\n"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "success_cases_passed": 2,
+    "failure_cases_passed": 2,
+    "all_passed": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "args": [
+        "git",
+        "locked"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "locked"
+      ],
+      "exit_status": 0,
+      "stdout": "tracked.txt",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "locked",
+        "tracked.txt"
+      ],
+      "exit_status": 2,
+      "stdout": "",
+      "stderr": "usage: git locked"
+    }
+  ],
+  "state_before_after": {
+    "before": "S tracked.txt",
+    "after": "S tracked.txt"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.13.15"
+  }
+}

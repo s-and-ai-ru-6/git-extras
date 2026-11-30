@@ -1,3 +1,8 @@
 #!/usr/bin/env bash
 
-git ls-files -v | grep ^S | sed -e 's|S ||'
+if [[ $# -gt 0 ]]; then
+  echo "usage: git locked" >&2
+  exit 2
+fi
+
+git ls-files -v | sed -n 's/^S //p'

@@ -9,6 +9,9 @@ git-locked(1) -- ls files that have been locked
 
   List local files that have been locked
 
+  This command takes no arguments. It exits successfully when no files are
+  locked.
+
 ## EXAMPLES
 
     $ git lock config/database.yml

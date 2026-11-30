@@ -52,6 +52,12 @@ git-missing(1) -- Show commits missing from another branch
     < ed52989 only on current checked out branch, in src/ directory
     > 7988c4b only on master, in src/ directory
 
+  Show non-merge commits on either my current branch or master but not both:
+
+    $ git missing master --no-merges
+    < d14b8f0 only on current checked out branch
+    > 97ef387 only on master
+
 ## AUTHOR
 
 Written by Nate Jones &lt;<nate@endot.org>&gt;

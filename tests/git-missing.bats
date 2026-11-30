@@ -42,3 +42,25 @@ setup() {
 	assert_success
 	assert_output ""
 }
+
+@test "passes --no-merges to exclude merge commits" {
+	git switch -c topic main
+	git commit --allow-empty -m "Topic commit"
+	git switch main
+	git merge --no-ff -m "Merge feature" feature
+
+	run git missing main topic --no-merges
+	assert_success
+	assert_line -p "Topic commit"
+	refute_line -p "Merge feature"
+}
+
+@test "fails when no branch is provided" {
+	run git missing
+	assert_failure
+	assert_output --partial "usage: git missing"
+
+	run git missing --no-merges
+	assert_failure
+	assert_output "error: at least one branch required"
+}

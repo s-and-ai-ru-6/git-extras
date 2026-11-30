@@ -1,0 +1,48 @@
+{
+  "task": "R13-T059",
+  "temp_cleaned_up": true,
+  "versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "cases": [
+    {
+      "case": "missing_with_no_merges",
+      "args": [
+        "git",
+        "missing",
+        "main",
+        "topic",
+        "--no-merges"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "> 0379376 Commit B\n< a5eafa5 Commit C",
+      "passed": true
+    },
+    {
+      "case": "missing_no_branch_failure",
+      "args": [
+        "git",
+        "missing",
+        "--no-merges"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stderr": "error: at least one branch required",
+      "passed": true
+    },
+    {
+      "case": "missing_no_args_usage_failure",
+      "args": [
+        "git",
+        "missing"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stderr": "usage: git missing [<first branch>] <second branch> [<git log options>] [[--] <path>...]",
+      "passed": true
+    }
+  ]
+}

@@ -29,6 +29,16 @@ git-brv(1) -- List branches sorted by their last commit date
     2020-01-08 master       origin/master     265b03e Merge pull request #816 from spacewander/git-sed-pathspec
     2020-01-14 adds-git-brv fork/adds-git-brv 1ca0d76 Fixes #700: Adds git-brv
 
+## TROUBLESHOOTING
+
+  `This script requires bash 4.2 or newer` (exit status 1)
+
+  `git brv` uses associative arrays and `mapfile`, which are not supported in Bash 3.2 (the default `/bin/bash` on macOS). Install Bash 4.2 or newer (for example, `brew install bash`) and ensure it appears before `/bin/bash` in `PATH`, then re-run `git brv --reverse`.
+
+  `Not a git repo!` (exit status 128)
+
+  `git brv` must be run inside a Git working tree. Change into a Git repository (or initialize one with `git init` and make an initial commit) and re-run `git brv --reverse`.
+
 ## AUTHOR
 
 Written by Øsse &lt;<https://github.com/Osse>&gt;

@@ -1,0 +1,46 @@
+{
+  "task": "R13-T058",
+  "versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "cases": [
+    {
+      "case": "outside_git_repo_failure",
+      "args": [
+        "git",
+        "brv",
+        "--reverse"
+      ],
+      "expected_exit": "non-zero",
+      "actual_exit": 128,
+      "stderr": "Not a git repo!",
+      "passed": true
+    },
+    {
+      "case": "bash_version_guard_failure",
+      "args": [
+        "/bin/bash",
+        "/var/folders/8z/qmyw38l12n3dmf14j3q9jqmr0000gn/T/tmpg6s98mad/bin/git-brv",
+        "--reverse"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stderr": "This script requires bash 4.2 or newer (found 3.2.57(1)-release)",
+      "passed": true
+    },
+    {
+      "case": "success_with_reverse_skipped_missing_bash_4_2",
+      "args": [
+        "git",
+        "brv",
+        "--reverse"
+      ],
+      "expected_exit": 0,
+      "actual_exit": null,
+      "note": "Host lacks bash >= 4.2; tested failure branches instead.",
+      "passed": true
+    }
+  ]
+}

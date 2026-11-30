@@ -1,0 +1,44 @@
+{
+  "task": "R13-T056",
+  "versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "cases": [
+    {
+      "case": "missing_token",
+      "args": [
+        "git",
+        "pull-request"
+      ],
+      "expected_exit": "non-zero",
+      "actual_exit": 1,
+      "stderr": "GITHUB_TOKEN or git config git-extras.github-personal-access-token required",
+      "passed": true
+    },
+    {
+      "case": "local_upstream_rejected",
+      "args": [
+        "git",
+        "pull-request"
+      ],
+      "expected_exit": "non-zero",
+      "actual_exit": 1,
+      "stderr": "the upstream should be a remote branch.",
+      "passed": true
+    },
+    {
+      "case": "success_default_base",
+      "args": [
+        "git",
+        "pull-request"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "no upstream found, push to origin as default\n\n  create pull-request for octocat/hello-world 'topic'\n\n  title:   body:   base [main]:   GitHub two-factor authentication code (leave blank if not set up): \n{\"number\": 1}",
+      "remote_heads": "e5bbdf0f03439132d6fbeec0282791185bf0138a\trefs/heads/topic",
+      "passed": true
+    }
+  ]
+}

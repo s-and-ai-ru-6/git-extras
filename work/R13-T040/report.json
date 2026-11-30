@@ -1,0 +1,39 @@
+{
+  "failed_invocation": {
+    "args": [
+      "git",
+      "delete-tag",
+      "missing-tag"
+    ],
+    "exit_status": 1,
+    "stdout": "",
+    "stderr": "error: local tag 'missing-tag' does not exist; create it or pass an existing tag."
+  },
+  "state_before_failure": {
+    "local_tags": "",
+    "remote_tags": ""
+  },
+  "state_after_failure": {
+    "local_tags": "",
+    "remote_tags": ""
+  },
+  "corrected_invocation": {
+    "args": [
+      "git",
+      "delete-tag",
+      "v1"
+    ],
+    "exit_status": 0,
+    "stdout": "Deleted tag 'v1' (was 10f9258)",
+    "stderr": "To /var/folders/lq/qx2v_tk56p9dvbmtx660lwgr0000gn/T/git-delete-tag-p7jeg_jd/remote.git\n - [deleted]         v1"
+  },
+  "state_after_corrected_invocation": {
+    "local_tags": "",
+    "remote_tags": ""
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "python": "Python 3.13.15"
+  }
+}

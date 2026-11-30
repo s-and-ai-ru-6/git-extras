@@ -8,6 +8,10 @@ git-delete-tag(1) -- Delete tags
 ## DESCRIPTION
 
   Deletes local and remote tag named &lt;tagname&gt;.
+  If a requested tag is missing locally, the command reports the tag and exits
+  before attempting remote deletion. Create the tag or pass a tag that exists.
+  If remote deletion fails after the local deletion, check the configured
+  remote and retry with `git push &lt;remote&gt; :refs/tags/&lt;tagname&gt;`.
 
 ## OPTIONS
 

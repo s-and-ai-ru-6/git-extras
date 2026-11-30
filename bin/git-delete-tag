@@ -12,17 +12,32 @@ else
     origin=origin
 fi
 
-# Concatenate all the tag references
-local_tags=""
-origin_refs=""
-for tagname in "$@"
-do
-  local_tags=$local_tags" $tagname"
-  origin_refs=$origin_refs" :refs/tags/$tagname"
+origin_refs=()
+missing_tags=()
+for tagname in "$@"; do
+  if ! git show-ref --verify --quiet -- "refs/tags/$tagname"; then
+    missing_tags+=("$tagname")
+  fi
+  origin_refs+=(":refs/tags/$tagname")
 done
 
-# Delete all the tags
-# shellcheck disable=SC2086
-git tag -d $local_tags
-# shellcheck disable=SC2086
-git push "$origin" $origin_refs
+if [[ ${#missing_tags[@]} -gt 0 ]]; then
+  for tagname in "${missing_tags[@]}"; do
+    echo "error: local tag '$tagname' does not exist; create it or pass an existing tag." >&2
+  done
+  exit 1
+fi
+
+git tag -d -- "$@"
+status=$?
+if [[ $status -ne 0 ]]; then
+  echo "error: unable to delete the local tag(s); check that they are valid and writable." >&2
+  exit "$status"
+fi
+
+git push "$origin" "${origin_refs[@]}"
+status=$?
+if [[ $status -ne 0 ]]; then
+  echo "error: local tag deletion succeeded, but remote deletion failed; check remote '$origin'." >&2
+  exit "$status"
+fi

@@ -1,0 +1,49 @@
+{
+  "task": "R13-T060",
+  "versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "cases": [
+    {
+      "case": "wip_commits_all_including_untracked",
+      "args": [
+        "git",
+        "wip"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "commit_subject": "WIP",
+      "committed_files": [
+        "tracked",
+        "untracked"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wip_clean_tree_failure",
+      "args": [
+        "git",
+        "wip"
+      ],
+      "expected_exit": "non-zero",
+      "actual_exit": 1,
+      "stdout": "On branch main\nnothing to commit, working tree clean",
+      "passed": true
+    },
+    {
+      "case": "mutant_omitting_git_add_all_rejected",
+      "args": [
+        "git",
+        "wip"
+      ],
+      "expected_mutant_rejected": true,
+      "actual_exit": 0,
+      "committed_files_under_mutant": [
+        "tracked"
+      ],
+      "passed": true
+    }
+  ]
+}

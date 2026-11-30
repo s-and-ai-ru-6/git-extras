@@ -9,6 +9,7 @@ git-local-commits(1) -- List local commits
 
   Lists commits in the local branch that have not been pushed to the remote tracked branch.
   This requires that HEAD points to a branch which is tracking another branch.
+  Commits reachable only from the upstream branch are excluded.
 
 ## OPTIONS
 

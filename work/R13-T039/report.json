@@ -1,0 +1,28 @@
+{
+  "correct_condition": {
+    "args": [
+      "/Users/ayushman/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/git-extras/bin/git-local-commits",
+      "--format=%s"
+    ],
+    "exit_status": 0,
+    "stdout": "local-only",
+    "stderr": ""
+  },
+  "temporary_mutant_condition": {
+    "change": "upstream..HEAD to upstream...HEAD",
+    "result": {
+      "args": [
+        "/var/folders/lq/qx2v_tk56p9dvbmtx660lwgr0000gn/T/git-local-commits-8nta9li9/git-local-commits-mutant",
+        "--format=%s"
+      ],
+      "exit_status": 0,
+      "stdout": "upstream-only\nlocal-only",
+      "stderr": ""
+    }
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "python": "Python 3.13.15"
+  }
+}

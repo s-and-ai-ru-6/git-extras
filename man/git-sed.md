@@ -14,17 +14,21 @@ Also runs git commit if -c is provided.
 
 ## OPTIONS
 
-  -c
+  -c, --commit
 
   commit the resulting changes with a standard commit message
   detailing the exact command ran. It will fail if there are unstaged
   changes.
 
   &lt;flags&gt;
-  -f &lt;flags&gt;
+  -f &lt;flags&gt;, --flags &lt;flags&gt;
 
   will use the given regex flags in the sed command (for example "g"
   replaces multiple times on the same line).
+
+  -h, --help
+
+  show usage information and exit.
 
   &lt;search&gt;
 

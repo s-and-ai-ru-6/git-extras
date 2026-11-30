@@ -16,16 +16,22 @@ Run git grep and then send results to sed for replacement with the given flags, 
 Also runs git commit if \-c is provided\.
 .
 .SH "OPTIONS"
-\-c
+\-c, \-\-commit
 .
 .P
 commit the resulting changes with a standard commit message detailing the exact command ran\. It will fail if there are unstaged changes\.
 .
 .P
-<flags> \-f <flags>
+<flags> \-f <flags>, \-\-flags <flags>
 .
 .P
 will use the given regex flags in the sed command (for example "g" replaces multiple times on the same line)\.
+.
+.P
+\-h, \-\-help
+.
+.P
+show usage information and exit\.
 .
 .P
 <search>

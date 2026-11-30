@@ -71,6 +71,13 @@ actual command:
     shift
 done
 
+for dep in sed xargs; do
+    if ! command -v "$dep" &>/dev/null; then
+        echo "error: required command '$dep' not found" >&2
+        exit 1
+    fi
+done
+
 all="$search$replacement$flags"
 case "$all" in
     */*)
@@ -89,16 +96,18 @@ case "$all" in
         ;;
 esac
 
-r=$(xargs -r false < /dev/null > /dev/null 2>&1 && echo r)
-need_bak=$(sed -i s/hello/world/ "$(git_extra_mktemp)" > /dev/null 2>&1 || echo true)
+r=$(xargs -r false < /dev/null &>/dev/null && echo r)
+tmp_probe=$(git_extra_mktemp)
+need_bak=$(sed -i s/hello/world/ "$tmp_probe" &>/dev/null || echo true)
+rm -f "$tmp_probe"
 
 if [ "$need_bak" ]; then
     command="git grep -lz '$search' $pathspec | xargs -0$r sed -i '' 's$sep$search$sep$replacement$sep$flags'"
     # shellcheck disable=SC2086
-    git grep -lz "$search" $pathspec | xargs -0"$r" sed -i '' "s$sep$search$sep$replacement$sep$flags"
+    git grep -lz "$search" $pathspec | xargs -0"$r" sed -i '' "s$sep$search$sep$replacement$sep$flags" || exit $?
 else
     command="git grep -lz '$search' $pathspec | xargs -0$r sed -i 's$sep$search$sep$replacement$sep$flags'"
     # shellcheck disable=SC2086
-    git grep -lz "$search" $pathspec | xargs -0"$r" sed -i "s$sep$search$sep$replacement$sep$flags"
+    git grep -lz "$search" $pathspec | xargs -0"$r" sed -i "s$sep$search$sep$replacement$sep$flags" || exit $?
 fi
 do_commit

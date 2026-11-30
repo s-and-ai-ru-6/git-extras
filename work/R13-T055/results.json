@@ -1,0 +1,199 @@
+{
+  "task_id": "R13-T055",
+  "command": "git-sed",
+  "timestamp_utc": "2026-11-30T19:08:34.699532+00:00",
+  "tool_versions": {
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "bats": "Bats 1.14.0",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.15.2"
+  },
+  "bats": {
+    "command": "bats ./tests/git-sed.bats",
+    "exit_code": 0,
+    "test_count": 6,
+    "tests": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "-h and git-sed --help print usage and exit cleanly"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "replaces pattern deterministically with stubbed sed and xargs"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "--commit refuses dirty working tree via git status --porcelain"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "--commit replaces pattern and records deterministic commit"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "fails when required sed dependency is missing from PATH"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "fails when required xargs dependency is missing from PATH"
+      }
+    ],
+    "passed": true,
+    "stdout": "1..6\nok 1 -h and git-sed --help print usage and exit cleanly\nok 2 replaces pattern deterministically with stubbed sed and xargs\nok 3 --commit refuses dirty working tree via git status --porcelain\nok 4 --commit replaces pattern and records deterministic commit\nok 5 fails when required sed dependency is missing from PATH\nok 6 fails when required xargs dependency is missing from PATH\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "stubbed_sed_xargs_with_flags",
+      "kind": "success",
+      "args": [
+        "git",
+        "sed",
+        "--flags",
+        "g",
+        "foo",
+        "bar"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "tracked_txt": "bar one bar\n",
+        "untracked_unchanged": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "stub_calls": [
+          "xargs:-r false",
+          "sed:-i s/hello/world/ /var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/git-sed.XXXXXXX.N7ezWXW1UD",
+          "xargs:-0r sed -i  s/foo/bar/g",
+          "sed:-i  s/foo/bar/g tracked.txt"
+        ]
+      },
+      "before_state": {
+        "tracked.txt": "foo one foo\n",
+        "untracked.txt": "foo untracked\n"
+      },
+      "after_state": {
+        "tracked.txt": "bar one bar\n",
+        "untracked.txt": "foo untracked\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "commit_flag_creates_deterministic_commit",
+      "kind": "success",
+      "args": [
+        "git",
+        "sed",
+        "--commit",
+        "--flags",
+        "g",
+        "foo",
+        "bar"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "commit_subject": "replace foo with bar"
+      },
+      "actual": {
+        "exit_code": 0,
+        "commit_subject": "replace foo with bar",
+        "stdout": "[main babf435] replace foo with bar\n 1 file changed, 1 insertion(+), 1 deletion(-)\n"
+      },
+      "before_state": {
+        "head": "7215f5663814760827406ec215c9251aa0a20114"
+      },
+      "after_state": {
+        "head": "babf4353ba38fb3d6a12409784d31b68c93b4232"
+      },
+      "passed": true
+    },
+    {
+      "name": "help_option_prints_usage",
+      "kind": "success",
+      "args": [
+        "git-sed",
+        "--help"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stdout_contains": "usage: git sed"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "usage: git sed [ -c ] [ -f <flags> ] <search> <replacement> [ <flags> ]\n\nRun git grep and then send results to sed for replacement with the\ngiven flags, if they are provided via -f or as the third argument.\n\nAlso runs git commit if -c is provided.\n",
+        "stderr": ""
+      },
+      "before_state": {},
+      "after_state": {},
+      "passed": true
+    },
+    {
+      "name": "missing_sed_dependency_fails_cleanly",
+      "kind": "failure",
+      "args": [
+        "git",
+        "sed",
+        "foo",
+        "bar"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "required command 'sed' not found"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: required command 'sed' not found\n"
+      },
+      "before_state": {
+        "tracked.txt": "foo one foo\n"
+      },
+      "after_state": {
+        "tracked.txt": "foo one foo\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_xargs_dependency_fails_cleanly",
+      "kind": "failure",
+      "args": [
+        "git",
+        "sed",
+        "foo",
+        "bar"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "required command 'xargs' not found"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: required command 'xargs' not found\n"
+      },
+      "before_state": {
+        "tracked.txt": "foo one foo\n"
+      },
+      "after_state": {
+        "tracked.txt": "foo one foo\n"
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 5,
+    "success_cases_passed": 3,
+    "failure_cases_passed": 2,
+    "all_passed": true
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "task_id": "R13-T050",
+  "command": "git-browse-ci",
+  "timestamp_utc": "2026-11-30T19:09:44.581551+00:00",
+  "tool_versions": {
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "bats": "Bats 1.14.0",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.15.2"
+  },
+  "bats": {
+    "command": "bats ./tests/git-browse-ci.bats",
+    "exit_code": 0,
+    "test_count": 22,
+    "tests": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "works with mac and github"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "works with mac and gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "works with mac and bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "works with windows and github"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "works with windows and gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "works with windows and bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 7,
+        "name": "works with linux and github"
+      },
+      {
+        "status": "ok",
+        "index": 8,
+        "name": "works with WSL and github"
+      },
+      {
+        "status": "ok",
+        "index": 9,
+        "name": "works with WSL and gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 10,
+        "name": "works with WSL and bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 11,
+        "name": "works with linux without Microsoft kernel and github"
+      },
+      {
+        "status": "ok",
+        "index": 12,
+        "name": "works with linux without Microsoft kernel and gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 13,
+        "name": "works with linux without Microsoft kernel and bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 14,
+        "name": "falls back to xdg-open on an unknown OS with github"
+      },
+      {
+        "status": "ok",
+        "index": 15,
+        "name": "falls back to xdg-open on an unknown OS with gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 16,
+        "name": "falls back to xdg-open on an unknown OS with bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 17,
+        "name": "opens an empty URL for an unknown site"
+      },
+      {
+        "status": "ok",
+        "index": 18,
+        "name": "works with linux and gitlab"
+      },
+      {
+        "status": "ok",
+        "index": 19,
+        "name": "works with linux and bitbucket"
+      },
+      {
+        "status": "ok",
+        "index": 20,
+        "name": "uses current branch's configured remote when no remote argument is given"
+      },
+      {
+        "status": "ok",
+        "index": 21,
+        "name": "falls back to origin when no remote argument is given and branch has no remote"
+      },
+      {
+        "status": "ok",
+        "index": 22,
+        "name": "fails when specified remote does not exist"
+      }
+    ],
+    "passed": true,
+    "stdout": "1..22\nok 1 works with mac and github\nok 2 works with mac and gitlab\nok 3 works with mac and bitbucket\nok 4 works with windows and github\nok 5 works with windows and gitlab\nok 6 works with windows and bitbucket\nok 7 works with linux and github\nok 8 works with WSL and github\nok 9 works with WSL and gitlab\nok 10 works with WSL and bitbucket\nok 11 works with linux without Microsoft kernel and github\nok 12 works with linux without Microsoft kernel and gitlab\nok 13 works with linux without Microsoft kernel and bitbucket\nok 14 falls back to xdg-open on an unknown OS with github\nok 15 falls back to xdg-open on an unknown OS with gitlab\nok 16 falls back to xdg-open on an unknown OS with bitbucket\nok 17 opens an empty URL for an unknown site\nok 18 works with linux and gitlab\nok 19 works with linux and bitbucket\nok 20 uses current branch's configured remote when no remote argument is given\nok 21 falls back to origin when no remote argument is given and branch has no remote\nok 22 fails when specified remote does not exist\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "default_remote_resolves_branch_configured_remote",
+      "kind": "success",
+      "args": [
+        "git",
+        "browse-ci"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stdout": "open https://github.com/example/upstream-repo/actions\n"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "open https://github.com/example/upstream-repo/actions\n",
+        "stderr": ""
+      },
+      "before_state": {
+        "branch": "topic",
+        "branch_remote": "upstream"
+      },
+      "after_state": {
+        "branch": "topic",
+        "opened_url": "open https://github.com/example/upstream-repo/actions"
+      },
+      "passed": true
+    },
+    {
+      "name": "unknown_remote_fails",
+      "kind": "failure",
+      "args": [
+        "git",
+        "browse-ci",
+        "nonexistent"
+      ],
+      "expected": {
+        "exit_code_nonzero": true,
+        "stderr_contains": "No such remote 'nonexistent'"
+      },
+      "actual": {
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "error: No such remote 'nonexistent'\n"
+      },
+      "before_state": {
+        "remote": "nonexistent"
+      },
+      "after_state": {
+        "exit_code": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "mutant_inverted_empty_arg_condition_rejected",
+      "kind": "failure",
+      "args": [
+        "git",
+        "browse-ci"
+      ],
+      "expected": {
+        "mutant_rejected": true,
+        "would_not_open_upstream": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "Remote not found\n",
+        "stderr": "",
+        "mutant_rejected": true
+      },
+      "before_state": {
+        "mutation": "if [[ $1 == \"\" ]] -> if [[ $1 != \"\" ]]"
+      },
+      "after_state": {
+        "mutant_rejected": true
+      },
+      "passed": true
+    },
+    {
+      "name": "mutant_abbrev_ref_discarded_stdout_rejected",
+      "kind": "failure",
+      "args": [
+        "git",
+        "browse-ci"
+      ],
+      "expected": {
+        "mutant_rejected": true,
+        "expected_url": "https://github.com/example/upstream-repo/actions"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "open https://github.com/example/origin-repo/actions\n",
+        "stderr": "",
+        "mutant_rejected": true
+      },
+      "before_state": {
+        "mutation": "2> /dev/null || true -> &> /dev/null"
+      },
+      "after_state": {
+        "mutant_rejected": true
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "success_cases_passed": 1,
+    "failure_cases_passed": 3,
+    "all_passed": true
+  }
+}

@@ -229,3 +229,30 @@ mock_uname() {
 	assert_output "xdg-open $expected_url"
 	assert_success
 }
+
+@test "uses current branch's configured remote when no remote argument is given" {
+	git commit --allow-empty -m "Commit A"
+	git remote add origin https://github.com/tj/origin-repo
+	git remote add upstream https://github.com/tj/git-extras
+	git checkout -b topic
+	git config branch.topic.remote upstream
+
+	OSTYPE=darwin run git browse-ci
+	assert_success
+	assert_output "open https://github.com/tj/git-extras/actions"
+}
+
+@test "falls back to origin when no remote argument is given and branch has no remote" {
+	git commit --allow-empty -m "Commit A"
+	git remote add origin https://github.com/tj/git-extras
+
+	OSTYPE=darwin run git browse-ci
+	assert_success
+	assert_output "open https://github.com/tj/git-extras/actions"
+}
+
+@test "fails when specified remote does not exist" {
+	run git browse-ci nonexistent
+	assert_failure
+	assert_line -p "No such remote 'nonexistent'"
+}

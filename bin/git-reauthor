@@ -2,7 +2,8 @@
 
 
 init_variables() {
-  COMMAND=${0#*-}
+  COMMAND=${0##*/}
+  COMMAND=${COMMAND#*-}
 
   CONFIG=false
   ALL=false
@@ -31,7 +32,8 @@ EOF
 
 error() {
   if [[ -n "$1" ]]; then
-    local msg=$( echo "error: $1" | sed 's/\\n/\\n       /g' )
+    local msg
+    msg=$( echo "error: $1" | sed 's/\\n/\\n       /g' )
     echo -e "${msg}" >&2
   fi
   usage
@@ -113,8 +115,12 @@ parse_options() {
 
   if ${CONFIG}; then
     # use config values if not explicitly already defined
-    [[ -n "${CORRECT_EMAIL+x}" ]] || CORRECT_EMAIL=$( git config user.email )
-    [[ -n "${CORRECT_NAME+x}" ]] || CORRECT_NAME=$( git config user.name )
+    if [[ -z "${CORRECT_EMAIL+x}" ]]; then
+      CORRECT_EMAIL=$( git config user.email ) || unset CORRECT_EMAIL
+    fi
+    if [[ -z "${CORRECT_NAME+x}" ]]; then
+      CORRECT_NAME=$( git config user.name ) || unset CORRECT_NAME
+    fi
   fi
 }
 

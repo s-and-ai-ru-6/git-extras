@@ -1,0 +1,279 @@
+{
+  "task_id": "R13-T053",
+  "command": "git-reauthor",
+  "timestamp_utc": "2026-11-30T19:05:04.778569+00:00",
+  "tool_versions": {
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "bats": "Bats 1.14.0",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.15.2"
+  },
+  "bats": {
+    "command": "bats ./tests/git-reauthor.bats",
+    "exit_code": 0,
+    "test_count": 6,
+    "tests": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "rewrites matching old email and leaves unrelated commits and files unchanged"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "--all --use-config applies local git config and allows --correct-email override"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "--type author rewrites author while preserving committer identity"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "errors and prints usage as git reauthor when target is missing"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "errors when --all and --old-email are combined"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "errors when --use-config is used without configured user values"
+      }
+    ],
+    "passed": true,
+    "stdout": "1..6\nok 1 rewrites matching old email and leaves unrelated commits and files unchanged\nok 2 --all --use-config applies local git config and allows --correct-email override\nok 3 --type author rewrites author while preserving committer identity\nok 4 errors and prints usage as git reauthor when target is missing\nok 5 errors when --all and --old-email are combined\nok 6 errors when --use-config is used without configured user values\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "selective_rewrite_preserves_unrelated_commit_and_files",
+      "kind": "success",
+      "args": [
+        "git",
+        "reauthor",
+        "--old-email",
+        "old@example.com",
+        "--correct-email",
+        "new@example.com",
+        "--correct-name",
+        "New Name"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "rewritten_commits": [
+          "Commit A",
+          "Commit C"
+        ],
+        "unchanged_commit_identity": "Commit B (Unrelated Author <unrelated@example.com>)",
+        "files_unchanged": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "\nRewrite 7dd21e1309cc20b46206bdde74dc16f2f991d9ea (1/3) (0 seconds passed, remaining 0 predicted)    \nRewrite 30f36e71306b3286a43ecf7ecd2e6f38a9fab603 (2/3) (0 seconds passed, remaining 0 predicted)    \nRewrite 86bd56f9441fd2791bb21223e3a8e2f0d10c3107 (3/3) (0 seconds passed, remaining 0 predicted)    \nRef 'refs/heads/main' was rewritten\nRef 'refs/heads/topic' was rewritten\n",
+        "stderr": ""
+      },
+      "before_state": {
+        "refs": [
+          "main 30f36e71306b3286a43ecf7ecd2e6f38a9fab603",
+          "topic 86bd56f9441fd2791bb21223e3a8e2f0d10c3107"
+        ],
+        "commits": [
+          "30f36e71306b3286a43ecf7ecd2e6f38a9fab603|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "86bd56f9441fd2791bb21223e3a8e2f0d10c3107|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "7dd21e1309cc20b46206bdde74dc16f2f991d9ea|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "after_state": {
+        "refs": [
+          "main 328bda904854c48097d89973bd11b8ab0b335ff9",
+          "topic a13a57b3b75e3366e93e82278f36696dd55006a0"
+        ],
+        "commits": [
+          "328bda904854c48097d89973bd11b8ab0b335ff9|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a13a57b3b75e3366e93e82278f36696dd55006a0|Commit C|New Name|new@example.com|New Name|new@example.com",
+          "7f1863438f5292f3b27ede0072761297cfa39cbb|Commit A|New Name|new@example.com|New Name|new@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "all_with_use_config_and_email_override",
+      "kind": "success",
+      "args": [
+        "git",
+        "reauthor",
+        "--all",
+        "--use-config",
+        "--correct-email",
+        "override@example.com"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "all_commits_identity": "Config User <override@example.com>",
+        "files_unchanged": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "\nRewrite 1d5fde8653c7c0666d3d5454f41795ac39ad0fbf (1/3) (0 seconds passed, remaining 0 predicted)    \nRewrite 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4 (2/3) (0 seconds passed, remaining 0 predicted)    \nRewrite a6add9db5b799afda616b4fb276c32aab1aef555 (3/3) (0 seconds passed, remaining 0 predicted)    \nRef 'refs/heads/main' was rewritten\nRef 'refs/heads/topic' was rewritten\n",
+        "stderr": ""
+      },
+      "before_state": {
+        "refs": [
+          "main 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4",
+          "topic a6add9db5b799afda616b4fb276c32aab1aef555"
+        ],
+        "commits": [
+          "9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a6add9db5b799afda616b4fb276c32aab1aef555|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "1d5fde8653c7c0666d3d5454f41795ac39ad0fbf|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "after_state": {
+        "refs": [
+          "main a64c664e455288378fa62e736a501a99e9d3a9c2",
+          "topic c42f627bdb389df46b15d31fdc86460cea7c85de"
+        ],
+        "commits": [
+          "a64c664e455288378fa62e736a501a99e9d3a9c2|Commit B|Config User|override@example.com|Config User|override@example.com",
+          "c42f627bdb389df46b15d31fdc86460cea7c85de|Commit C|Config User|override@example.com|Config User|override@example.com",
+          "792b8e927ecc9235c569c64a7aa113349205b129|Commit A|Config User|override@example.com|Config User|override@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "ambiguous_target_rejected_and_state_unchanged",
+      "kind": "failure",
+      "args": [
+        "git",
+        "reauthor",
+        "--all",
+        "--old-email",
+        "old@example.com",
+        "--correct-email",
+        "new@example.com"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "ambiguous target of the rewrite",
+        "usage_prefix": "usage: git reauthor [<options>]",
+        "state_unchanged": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "usage: git reauthor [<options>]\n\nOptions\n    -a, --all                     rewrite all identities in commits and tags\n    -c, --use-config              define correct values from user Git config\n    -e, --correct-email  <email>  define the correct email to set\n    -n, --correct-name   <name>   define the correct name to set\n    -o, --old-email      <email>  rewrite identities matching old email in commits and tags\n    -t, --type           <id>     define the type of identities affected by the rewrite\n                                  author, committer, both (default)\n",
+        "stderr": "error: ambiguous target of the rewrite\n       use either --old-email option or --all flag\n"
+      },
+      "before_state": {
+        "refs": [
+          "main 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4",
+          "topic a6add9db5b799afda616b4fb276c32aab1aef555"
+        ],
+        "commits": [
+          "9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a6add9db5b799afda616b4fb276c32aab1aef555|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "1d5fde8653c7c0666d3d5454f41795ac39ad0fbf|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "after_state": {
+        "refs": [
+          "main 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4",
+          "topic a6add9db5b799afda616b4fb276c32aab1aef555"
+        ],
+        "commits": [
+          "9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a6add9db5b799afda616b4fb276c32aab1aef555|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "1d5fde8653c7c0666d3d5454f41795ac39ad0fbf|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "use_config_without_values_fails_cleanly",
+      "kind": "failure",
+      "args": [
+        "git",
+        "reauthor",
+        "--all",
+        "--use-config"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "missing correct email and/or name to set",
+        "state_unchanged": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "usage: git reauthor [<options>]\n\nOptions\n    -a, --all                     rewrite all identities in commits and tags\n    -c, --use-config              define correct values from user Git config\n    -e, --correct-email  <email>  define the correct email to set\n    -n, --correct-name   <name>   define the correct name to set\n    -o, --old-email      <email>  rewrite identities matching old email in commits and tags\n    -t, --type           <id>     define the type of identities affected by the rewrite\n                                  author, committer, both (default)\n",
+        "stderr": "error: missing correct email and/or name to set\n       use --correct-email and/or --correct-name options\n       or --use-config flag with user values set in Git config\n"
+      },
+      "before_state": {
+        "refs": [
+          "main 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4",
+          "topic a6add9db5b799afda616b4fb276c32aab1aef555"
+        ],
+        "commits": [
+          "9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a6add9db5b799afda616b4fb276c32aab1aef555|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "1d5fde8653c7c0666d3d5454f41795ac39ad0fbf|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "after_state": {
+        "refs": [
+          "main 9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4",
+          "topic a6add9db5b799afda616b4fb276c32aab1aef555"
+        ],
+        "commits": [
+          "9b3c2a9b6d6df4d6beb26d31bcdfd394c78ba9a4|Commit B|Unrelated Author|unrelated@example.com|Unrelated Author|unrelated@example.com",
+          "a6add9db5b799afda616b4fb276c32aab1aef555|Commit C|Old Name|old@example.com|Old Name|old@example.com",
+          "1d5fde8653c7c0666d3d5454f41795ac39ad0fbf|Commit A|Old Name|old@example.com|Old Name|old@example.com"
+        ],
+        "files": {
+          "a.txt": "alpha\n",
+          "b.txt": "beta\n"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "success_cases_passed": 2,
+    "failure_cases_passed": 2,
+    "all_passed": true
+  }
+}

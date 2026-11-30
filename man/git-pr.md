@@ -13,6 +13,9 @@ git-pr(1) -- Checks out a pull request locally
   Creates a local branch based on a GitHub pull request number or URL, and
   switch to that branch afterwards.
 
+  Each supplied number, remote reference, or URL is treated as one argument;
+  spaces and wildcard characters in a URL are passed literally.
+
 ## OPTIONS
 
   &lt;remote&gt;

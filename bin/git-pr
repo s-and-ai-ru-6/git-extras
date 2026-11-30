@@ -37,19 +37,20 @@ pull_pr_if_matched() {
   return 1
 }
 
+pr_args=()
 for arg in "$@"; do
     case "$arg" in
         -m|--merge)
             TO_MERGE=1
             ;;
         *)
-            # set the argument back
-            set -- "$@" "$arg"
+            # Keep each PR number, remote reference, and URL as one argument.
+            pr_args+=("$arg")
             ;;
     esac
 
-    shift
 done
+set -- "${pr_args[@]}"
 
 test -z "$1" && echo "pr number required." 1>&2 && exit 1
 

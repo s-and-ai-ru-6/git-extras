@@ -1,0 +1,54 @@
+{
+  "valid_invocation": {
+    "args": [
+      "/Users/ayushman/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/git-extras/bin/git-pr",
+      "https://github.com/course work/repo*/pull/42"
+    ],
+    "exit_status": 0,
+    "git_calls": [
+      [
+        "fetch",
+        "-fu",
+        "https://github.com/course work/repo*.git",
+        "refs/pull/42/head:pr/42"
+      ],
+      [
+        "checkout",
+        "pr/42"
+      ],
+      [
+        "config",
+        "--local",
+        "--replace",
+        "branch.pr/42.merge",
+        "refs/pull/42/head"
+      ],
+      [
+        "config",
+        "--local",
+        "--replace",
+        "branch.pr/42.remote",
+        "https://github.com/course work/repo*.git"
+      ]
+    ]
+  },
+  "invalid_invocation": {
+    "args": [
+      "/Users/ayushman/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/git-extras/bin/git-pr",
+      "https://github.com/course work/repo*"
+    ],
+    "exit_status": 1,
+    "stdout": "https://github.com/course work/repo* doesn't match the pr id pattern."
+  },
+  "expected_fetch_arguments": [
+    "fetch",
+    "-fu",
+    "https://github.com/course work/repo*.git",
+    "refs/pull/42/head:pr/42"
+  ],
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "python": "Python 3.13.15"
+  }
+}

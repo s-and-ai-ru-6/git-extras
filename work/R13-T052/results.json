@@ -1,0 +1,276 @@
+{
+  "task_id": "R13-T052",
+  "command": "git-delete-branch",
+  "timestamp_utc": "2026-11-30T19:01:42.545580+00:00",
+  "tool_versions": {
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "bats": "Bats 1.14.0",
+    "make": "GNU Make 3.81",
+    "python3": "Python 3.15.2"
+  },
+  "bats": {
+    "command": "bats ./tests/git-delete-branch.bats",
+    "exit_code": 0,
+    "test_count": 6,
+    "tests": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "deletes a single local and remote branch (minimum arguments)"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "deletes multiple branches passed as optional additional arguments"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "preserves local upstream when branch remote is '.'"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "fails when no branch argument is provided"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "fails when an empty branch argument is provided without deleting preceding branch"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "fails local deletion when branch is checked out"
+      }
+    ],
+    "passed": true,
+    "stdout": "1..6\nok 1 deletes a single local and remote branch (minimum arguments)\nok 2 deletes multiple branches passed as optional additional arguments\nok 3 preserves local upstream when branch remote is '.'\nok 4 fails when no branch argument is provided\nok 5 fails when an empty branch argument is provided without deleting preceding branch\nok 6 fails local deletion when branch is checked out\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "name": "minimum_accepted_single_branch",
+      "kind": "success",
+      "args": [
+        "git",
+        "delete-branch",
+        "topic"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "deleted": [
+          "topic"
+        ],
+        "preserved": [
+          "extra",
+          "main"
+        ]
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "Deleted branch topic (was fc765f9).\nDeleted remote-tracking branch origin/topic (was fc765f9).\n",
+        "stderr": "To /var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmpn6khe6i9/remote.git\n - [deleted]         topic\n"
+      },
+      "before_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "local_branches": [
+          "extra",
+          "main"
+        ],
+        "remote_branches": [
+          "extra",
+          "main"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "optional_additional_branch_arguments",
+      "kind": "success",
+      "args": [
+        "git",
+        "delete-branch",
+        "topic",
+        "extra"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "deleted": [
+          "topic",
+          "extra"
+        ],
+        "preserved": [
+          "main"
+        ]
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "Deleted branch topic (was cafeffd).\nDeleted remote-tracking branch origin/topic (was cafeffd).\nDeleted branch extra (was 38938b5).\nDeleted remote-tracking branch origin/extra (was 38938b5).\n",
+        "stderr": "To /var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmprr0i3nua/remote.git\n - [deleted]         topic\nTo /var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmprr0i3nua/remote.git\n - [deleted]         extra\n"
+      },
+      "before_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "local_branches": [
+          "main"
+        ],
+        "remote_branches": [
+          "main"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_branch_argument_fails",
+      "kind": "failure",
+      "args": [
+        "git",
+        "delete-branch"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "branch required.",
+        "branches_unchanged": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "branch required.\n"
+      },
+      "before_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "empty_trailing_branch_argument_fails_atomically",
+      "kind": "failure",
+      "args": [
+        "git",
+        "delete-branch",
+        "topic",
+        ""
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "branch required.",
+        "branches_unchanged": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "branch required.\n"
+      },
+      "before_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ],
+        "remote_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "checked_out_branch_local_deletion_fails",
+      "kind": "failure",
+      "args": [
+        "git",
+        "delete-branch",
+        "main"
+      ],
+      "expected": {
+        "exit_code_nonzero": true,
+        "stderr_contains": "cannot delete branch 'main'",
+        "main_preserved": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "Deleted remote-tracking branch origin/main (was 94cf5d2).\n",
+        "stderr": "error: cannot delete branch 'main' used by worktree at '/private/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmph22tdgr7/repo'\nremote: error: By default, deleting the current branch is denied, because the next        \nremote: 'git clone' won't result in any file checked out, causing confusion.        \nremote: \nremote: You can set 'receive.denyDeleteCurrent' configuration variable to        \nremote: 'warn' or 'ignore' in the remote repository to allow deleting the        \nremote: current branch, with or without a warning message.        \nremote: \nremote: To squelch this message, you can set it to 'refuse'.        \nremote: error: refusing to delete the current branch: refs/heads/main        \nTo /var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmph22tdgr7/remote.git\n ! [remote rejected] main (deletion of the current branch prohibited)\nerror: failed to push some refs to '/var/folders/w5/y5npk6qd5vj5xxvblc4mn4yr0000gn/T/tmph22tdgr7/remote.git'\n"
+      },
+      "before_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "local_branches": [
+          "extra",
+          "main",
+          "topic"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 5,
+    "success_cases_passed": 2,
+    "failure_cases_passed": 3,
+    "all_passed": true
+  }
+}

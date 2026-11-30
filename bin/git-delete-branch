@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 set -e
 
-# Assert there is at least one branch provided
-test -z "$1" && echo "branch required." 1>&2 && exit 1
+# Assert there is at least one branch provided and none are empty
+test $# -eq 0 && echo "branch required." 1>&2 && exit 1
+for branch in "$@"
+do
+  test -z "$branch" && echo "branch required." 1>&2 && exit 1
+done
 
 for branch in "$@"
 do

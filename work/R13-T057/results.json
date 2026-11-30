@@ -1,0 +1,40 @@
+{
+  "task": "R13-T057",
+  "versions": {
+    "python": "3.15.0",
+    "git": "git version 2.55.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "cases": [
+    {
+      "case": "documented_squash_msg_example",
+      "args": [
+        "git",
+        "squash",
+        "--squash-msg",
+        "@~2"
+      ],
+      "before_commits_on_topic": "2",
+      "after_commits_on_topic": "1",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "[topic 12dfa14] Commit B\n 1 file changed, 2 insertions(+)",
+      "commit_body": "Commit B\n\nCommit C",
+      "passed": true
+    },
+    {
+      "case": "reject_squash_msg_with_message",
+      "args": [
+        "git",
+        "squash",
+        "--squash-msg",
+        "@~1",
+        "explicit"
+      ],
+      "expected_exit": "non-zero",
+      "actual_exit": 1,
+      "stderr": "When commit message is given, --squash-msg is not allowed.",
+      "passed": true
+    }
+  ]
+}

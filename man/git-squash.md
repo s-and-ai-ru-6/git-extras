@@ -47,6 +47,21 @@ git-squash(1) -- squash N last changes up to a ref'ed commit
     # squash and commit and concatenate all messages
     $ git squash --squash-msg @~3
 
+    # complete example: setup, squash with --squash-msg, output, and state verification
+    $ git checkout -b topic main
+    $ printf 'b\n' >> file && git add file && git commit -m "Commit B"
+    $ printf 'c\n' >> file && git add file && git commit -m "Commit C"
+    $ git squash --squash-msg @~2
+    [topic <sha>] Commit B
+     1 file changed, 2 insertions(+)
+    $ git log --oneline -n 2
+    <sha> Commit B
+    <sha> Commit A
+    $ git log -1 --format=%B
+    Commit B
+
+    Commit C
+
 ## AUTHOR
 
 Written by Jesús Espino &lt;<jespinog@gmail.com>&gt;

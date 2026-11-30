@@ -43,3 +43,31 @@ setup() {
 	run git show --name-only --format= HEAD
 	assert_output 'file'
 }
+
+@test "documented --squash-msg example squashes commits and concatenates messages" {
+	git checkout -q main
+	git checkout -q -b topic main
+	printf 'b\n' >> file
+	git add file
+	git commit -q -m "Commit B"
+	printf 'c\n' >> file
+	git add file
+	git commit -q -m "Commit C"
+
+	run git squash --squash-msg @~2
+	assert_success
+	assert_output --partial "[topic "
+	assert_output --partial "Commit B"
+
+	run git rev-list --count main..HEAD
+	assert_output '1'
+
+	run git log -1 --format=%B
+	assert_output $'Commit B\n\nCommit C'
+}
+
+@test "rejects --squash-msg when commit message is also given" {
+	run git squash --squash-msg HEAD~2 "explicit message"
+	assert_failure
+	assert_output "When commit message is given, --squash-msg is not allowed."
+}

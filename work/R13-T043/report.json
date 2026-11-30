@@ -1,0 +1,47 @@
+{
+  "commands": [
+    {
+      "args": [
+        "git",
+        "bulk",
+        "--addworkspace",
+        "test-workspace",
+        "/var/folders/lq/qx2v_tk56p9dvbmtx660lwgr0000gn/T/git-bulk-uw0znug2/workspace"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "bulk",
+        "--no-follow-hidden",
+        "-w",
+        "test-workspace",
+        "config",
+        "--local",
+        "task.marker",
+        "changed"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "Selected single workspace mode in workspace: test-workspace\nCore command \"config\" accepted.\nExecuting bulk operation in workspace \u001b[7m/var/folders/lq/qx2v_tk56p9dvbmtx660lwgr0000gn/T/git-bulk-uw0znug2/workspace\u001b(B\u001b[m\n\u001b[1m\u001b[31m->\u001b(B\u001b[m executing \u001b[7mgit config --local task.marker changed\u001b(B\u001b[m in repository /visible/\u001b[1m\u001b[31mrepo\u001b(B\u001b[m"
+    }
+  ],
+  "state_before": {
+    "visible_marker": "",
+    "hidden_marker": "",
+    "global_user": "keep-this-setting"
+  },
+  "state_after": {
+    "visible_marker": "changed",
+    "hidden_marker": "",
+    "global_user": "keep-this-setting"
+  },
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "python": "Python 3.13.15"
+  }
+}

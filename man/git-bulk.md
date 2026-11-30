@@ -34,7 +34,10 @@ git bulk adds convenient support for operations that you want to execute on mult
 
   --no-follow-hidden
 
-  Do not traverse hidden (dotted) directories under the workspace when searching for git repositories.
+  Skip repositories found beneath hidden (dot-prefixed) directories in the workspace.
+
+  Repositories beneath a directory whose name begins with a dot are skipped;
+  ordinary repository directories continue to be processed.
 
   -w WS-NAME
 

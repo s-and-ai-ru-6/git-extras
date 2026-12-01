@@ -15,21 +15,22 @@ if (( $# == 0 )); then
     exit 0
 fi
 
-for arg; do
-    if [ "$arg" = '-h' ] || [ "$arg" = '--help' ]; then
-        _usage
-        exit 0
-    fi
-done
-
+# Parse flags in a single pass so -h/--help always short-circuits before cloning.
 nested=0
 args=()
 for arg; do
-    if [ "$arg" = '--nested' ]; then
-        nested=1
-    else
-        args+=("$arg")
-    fi
+    case "$arg" in
+        -h|--help)
+            _usage
+            exit 0
+            ;;
+        --nested)
+            nested=1
+            ;;
+        *)
+            args+=("$arg")
+            ;;
+    esac
 done
 
 if (( ${#args[@]} == 0 )); then
@@ -62,18 +63,28 @@ parse_repo_url() {
     fi
 }
 
-if (( nested )); then
-    if ! dirname=$(parse_repo_url "$url"); then
-        printf 'ERROR: %s\n' "Could not parse repository URL: $url" >&2
-        printf '%s\n' "Supported formats:" >&2
-        printf '%s\n' "  - https://github.com/owner/repo" >&2
-        printf '%s\n' "  - git@github.com:owner/repo" >&2
-        exit 1
+resolve_clone_dirname() {
+    local url="$1"
+    local is_nested="$2"
+
+    if (( is_nested )); then
+        if ! parse_repo_url "$url"; then
+            printf 'ERROR: %s\n' "Could not parse repository URL: $url" >&2
+            printf '%s\n' "Supported formats:" >&2
+            printf '%s\n' "  - https://github.com/owner/repo" >&2
+            printf '%s\n' "  - git@github.com:owner/repo" >&2
+            return 1
+        fi
+        return 0
     fi
-else
-    dirname=${url%/}
-    dirname=${dirname%.git}
-    dirname=${dirname##*/}
+
+    local flat=${url%/}
+    flat=${flat%.git}
+    printf '%s\n' "${flat##*/}"
+}
+
+if ! dirname=$(resolve_clone_dirname "$url" "$nested"); then
+    exit 1
 fi
 
 mkdir -p "$(dirname "$clone_path/$dirname")"

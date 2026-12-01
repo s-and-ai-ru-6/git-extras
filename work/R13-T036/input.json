@@ -1,0 +1,43 @@
+[
+  {
+    "name": "missing_clone_path_fails",
+    "argv": [
+      "git",
+      "get",
+      "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/remote.git"
+    ]
+  },
+  {
+    "name": "help_short_circuits",
+    "argv": [
+      "git-get",
+      "--nested",
+      "--help"
+    ]
+  },
+  {
+    "name": "flat_clone_succeeds",
+    "argv": [
+      "git",
+      "get",
+      "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/remote.git/"
+    ]
+  },
+  {
+    "name": "nested_clone_succeeds",
+    "argv": [
+      "git",
+      "get",
+      "--nested",
+      "https://example.com/team/project.git"
+    ]
+  },
+  {
+    "name": "nested_missing_url_fails",
+    "argv": [
+      "git",
+      "get",
+      "--nested"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "bats_tap": [
+    "1..13",
+    "ok 1 reports usage as git get",
+    "ok 2 clones into flat directory by default",
+    "ok 3 passes extra arguments to git clone",
+    "ok 4 --nested errors on unparsable URL",
+    "ok 5 --nested parses https URLs",
+    "ok 6 --nested parses ssh URLs",
+    "ok 7 --nested strips userinfo and port from https URLs",
+    "ok 8 no arguments prints usage and exits zero",
+    "ok 9 --help anywhere in arguments prints usage and exits zero",
+    "ok 10 --nested without a URL prints usage and fails",
+    "ok 11 fails cleanly when git-extras.get.clone-path is not configured",
+    "ok 12 flat mode strips trailing slash and .git suffix",
+    "ok 13 --nested strips trailing slash from https URL"
+  ],
+  "integrity": "passed",
+  "checkstyle": "passed",
+  "cases": [
+    {
+      "name": "missing_clone_path_fails",
+      "argv": [
+        "git",
+        "get",
+        "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/remote.git"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "git-extras.get.clone-path"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stderr": "ERROR: Git configuration key 'git-extras.get.clone-path' must be set to a directory to clone under"
+      },
+      "passed": true
+    },
+    {
+      "name": "help_short_circuits",
+      "argv": [
+        "git-get",
+        "--nested",
+        "--help"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stdout_contains": "usage: git get [--nested] <url>"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "usage: git get [--nested] <url>\nusage: git get --help\n\nClone a repository in a particular directory.\n\nWith --nested, the repository is cloned under\n'<clone-path>/<host>/<owner>/<repo>' using the URL structure."
+      },
+      "passed": true
+    },
+    {
+      "name": "flat_clone_succeeds",
+      "argv": [
+        "git",
+        "get",
+        "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/remote.git/"
+      ],
+      "before_exists": false,
+      "after_exists": true,
+      "expected": {
+        "exit_code": 0,
+        "cloned_dir": "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/clones/remote"
+      },
+      "actual": {
+        "exit_code": 0,
+        "cloned_dir_exists": true
+      },
+      "passed": true
+    },
+    {
+      "name": "nested_clone_succeeds",
+      "argv": [
+        "git",
+        "get",
+        "--nested",
+        "https://example.com/team/project.git"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "cloned_dir": "/var/folders/55/mz1lqg5s39bdfcc5_2mr5fyr0000gp/T/r13-t036-ohdm5ln1/clones/example.com/team/project"
+      },
+      "actual": {
+        "exit_code": 0,
+        "cloned_dir_exists": true
+      },
+      "passed": true
+    },
+    {
+      "name": "nested_missing_url_fails",
+      "argv": [
+        "git",
+        "get",
+        "--nested"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stdout_contains": "usage: git get [--nested] <url>"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "usage: git get [--nested] <url>\nusage: git get --help\n\nClone a repository in a particular directory.\n\nWith --nested, the repository is cloned under\n'<clone-path>/<host>/<owner>/<repo>' using the URL structure."
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

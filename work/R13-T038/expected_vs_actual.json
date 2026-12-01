@@ -1,0 +1,131 @@
+{
+  "bats_tap": [
+    "1..6",
+    "ok 1 -h and direct --help print usage offline without touching network or cache",
+    "ok 2 --list-in-table and --list-alphabetically format cached types offline",
+    "ok 3 --replace writes .gitignore and cleans up temporary files",
+    "ok 4 --append appends to existing .gitignore and cleans up temporary files",
+    "ok 5 propagates failure on missing template and leaves existing .gitignore intact",
+    "ok 6 fails non-zero on missing type argument or unknown option"
+  ],
+  "integrity": "passed",
+  "checkstyle": "passed",
+  "temp_dir_cleaned": true,
+  "cases": [
+    {
+      "name": "list_table_and_alphabetically_offline",
+      "argv": [
+        [
+          "git",
+          "ignore-io",
+          "--list-in-table"
+        ],
+        [
+          "git",
+          "ignore-io",
+          "--list-alphabetically"
+        ]
+      ],
+      "expected": {
+        "table_exit": 0,
+        "alpha_lines": [
+          "Global/Vim",
+          "Node",
+          "Python"
+        ]
+      },
+      "actual": {
+        "table_exit": 0,
+        "alpha_exit": 0,
+        "alpha_lines": [
+          "Global/Vim",
+          "Node",
+          "Python"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "replace_and_append_clean_tmp",
+      "argv": [
+        [
+          "git",
+          "ignore-io",
+          "--replace",
+          "vim"
+        ],
+        [
+          "git",
+          "ignore-io",
+          "--append",
+          "python"
+        ]
+      ],
+      "expected": {
+        "replace_exit": 0,
+        "append_exit": 0,
+        "leftover_tmps": []
+      },
+      "actual": {
+        "replace_exit": 0,
+        "append_exit": 0,
+        "leftover_tmps": [],
+        "final_gitignore": [
+          "### Vim ###",
+          "*.swp",
+          "",
+          "### Python ###",
+          "__pycache__/",
+          ""
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_template_propagates_failure_and_cleans_up",
+      "argv": [
+        "git",
+        "ignore-io",
+        "--replace",
+        "does-not-exist"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "gitignore_preserved": true,
+        "leftover_tmps": []
+      },
+      "actual": {
+        "exit_code": 1,
+        "stderr": "Template not found: does-not-exist",
+        "gitignore_preserved": true,
+        "leftover_tmps": []
+      },
+      "passed": true
+    },
+    {
+      "name": "invalid_args_propagate_nonzero",
+      "argv": [
+        [
+          "git",
+          "ignore-io",
+          "--append"
+        ],
+        [
+          "git",
+          "ignore-io",
+          "--unknown-flag"
+        ]
+      ],
+      "expected": {
+        "append_empty_exit": 1,
+        "unknown_exit": 1
+      },
+      "actual": {
+        "append_empty_exit": 1,
+        "unknown_exit": 1
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

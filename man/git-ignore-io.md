@@ -32,7 +32,10 @@ Get sample gitignore file from [GitHub's gitignore repository](https://github.co
   Show the last modified time of ~/.gi\_list (where the list of available types is stored)  
 
   -u, --update-list  
-  Update ~/.gi\_list  
+  Update ~/.gi\_list (or `$XDG_CACHE_HOME/git-extras/gi_list` when `XDG_CACHE_HOME` is set)  
+
+  -h, --help  
+  Show usage information and exit  
 
 
 ## EXAMPLES

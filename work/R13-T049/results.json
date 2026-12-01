@@ -1,0 +1,240 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap tests/git-mr.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 checks out a merge request by numeric id",
+      "ok 2 checks out a merge request by numeric id and explicit remote",
+      "ok 3 checks out a Forgejo/Codeberg pull request by URL",
+      "ok 4 checks out a GitLab merge request by URL",
+      "ok 5 prints usage and exits 0 for -h and --help",
+      "ok 6 fails when no mr number or URL is given",
+      "ok 7 cleans checked-out mr/* branches",
+      "ok 8 propagates failure when merge request ref does not exist",
+      "ok 9 fails outside a git repository"
+    ],
+    "failed": []
+  },
+  "integrity": {
+    "command": "./check_integrity.sh mr",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-mr tests/git-mr.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
+  "scenarios": [
+    {
+      "case": "missing-arg",
+      "args": [],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout": "",
+      "stderr": "mr number or URL required. See --help for usage.\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "help-flag",
+      "args": [
+        "--help"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "Usage: git mr <number> [<remote>]\n       git mr <url>\n       git mr clean\n       git mr -h | --help\n\nCheck out a GitLab merge request or Forgejo/Codeberg pull request locally.\n",
+      "stderr": "",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "short-help-flag",
+      "args": [
+        "-h"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "Usage: git mr <number> [<remote>]\n       git mr <url>\n       git mr clean\n       git mr -h | --help\n\nCheck out a GitLab merge request or Forgejo/Codeberg pull request locally.\n",
+      "stderr": "",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "numeric-id",
+      "args": [
+        "51"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "From /var/folders/nt/ls62xh051kg68g4nkyrkkjr00000gn/T/r13-t049-ws1o2cia/remote\n * [new ref]         refs/merge-requests/51/head -> mr/51\nSwitched to branch 'mr/51'\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "forgejo-url",
+      "args": [
+        "https://codeberg.org/owner/repository/pulls/51"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "Already on 'mr/51'\n",
+      "before_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "gitlab-url",
+      "args": [
+        "https://gitlab.example.com/owner/repository/merge_requests/51"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "Already on 'mr/51'\n",
+      "before_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "nonexistent-mr-failure",
+      "args": [
+        "999"
+      ],
+      "expected_status": "nonzero",
+      "actual_status": 128,
+      "stdout": "",
+      "stderr": "fatal: couldn't find remote ref refs/merge-requests/999/head\n",
+      "before_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "mr/51",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "clean-mr-branches",
+      "args": [
+        "clean"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "Deleted branch mr/51 (was 9b4cf4c).\n",
+      "stderr": "",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "mr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    }
+  ],
+  "cleanup": {
+    "temp_dir": "/var/folders/nt/ls62xh051kg68g4nkyrkkjr00000gn/T/r13-t049-ws1o2cia",
+    "removed": true
+  },
+  "failures": []
+}

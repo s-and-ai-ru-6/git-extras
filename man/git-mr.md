@@ -5,14 +5,20 @@ git-mr(1) -- Checks out a merge request locally
 
 `git mr` &lt;number&gt; [&lt;remote&gt;]<br>
 `git mr` &lt;url&gt;<br>
-`git mr clean`
+`git mr clean`<br>
+`git mr` [-h|--help]
 
 ## DESCRIPTION
 
-  Fetches merge request head by its number or URl and check it out in a branch
-  named with merge request number.
+  Fetches merge request head by its number or URL and checks it out in a
+  branch named `mr/<number>`. If no number or URL is given, exits with status `1`
+  and prints `mr number or URL required. See --help for usage.` to stderr.
 
 ## OPTIONS
+
+  -h | --help
+
+  Print usage information and exit `0`.
 
   &lt;remote&gt;
 

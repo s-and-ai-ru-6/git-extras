@@ -15,10 +15,19 @@
 .br
 \fBgit mr clean\fR
 .
+.br
+\fBgit mr\fR [\-h|\-\-help]
+.
 .SH "DESCRIPTION"
-Fetches merge request head by its number or URl and check it out in a branch named with merge request number\.
+Fetches merge request head by its number or URL and checks it out in a branch named \fBmr/<number>\fR\. If no number or URL is given, exits with status \fB1\fR and prints \fBmr number or URL required\. See \-\-help for usage\.\fR to stderr\.
 .
 .SH "OPTIONS"
+\-h | \-\-help
+.
+.P
+Print usage information and exit \fB0\fR\.
+.
+.P
 <remote>
 .
 .P

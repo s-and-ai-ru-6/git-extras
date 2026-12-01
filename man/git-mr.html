@@ -78,14 +78,20 @@
 
 <p><code>git mr</code> &lt;number&gt; [&lt;remote&gt;]<br />
 <code>git mr</code> &lt;url&gt;<br />
-<code>git mr clean</code></p>
+<code>git mr clean</code><br />
+<code>git mr</code> [-h|--help]</p>
 
 <h2 id="DESCRIPTION">DESCRIPTION</h2>
 
-<p>  Fetches merge request head by its number or URl and check it out in a branch
-  named with merge request number.</p>
+<p>  Fetches merge request head by its number or URL and checks it out in a
+  branch named <code>mr/&lt;number&gt;</code>. If no number or URL is given, exits with status <code>1</code>
+  and prints <code>mr number or URL required. See --help for usage.</code> to stderr.</p>
 
 <h2 id="OPTIONS">OPTIONS</h2>
+
+<p>  -h | --help</p>
+
+<p>  Print usage information and exit <code>0</code>.</p>
 
 <p>  &lt;remote&gt;</p>
 

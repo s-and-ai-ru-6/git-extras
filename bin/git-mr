@@ -2,9 +2,25 @@
 
 set -eu
 
-if [  -z "${1-}" ] ; then
-    echo "mr number or URL required. See --help for usage." 1>&2
-    exit 1
+usage() {
+  cat <<'EOF'
+Usage: git mr <number> [<remote>]
+       git mr <url>
+       git mr clean
+       git mr -h | --help
+
+Check out a GitLab merge request or Forgejo/Codeberg pull request locally.
+EOF
+}
+
+if [ -z "${1-}" ]; then
+  echo "mr number or URL required. See --help for usage." >&2
+  exit 1
+fi
+
+if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+  usage
+  exit 0
 fi
 
 remote_ref_kind=merge-requests

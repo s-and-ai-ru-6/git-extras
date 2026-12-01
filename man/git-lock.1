@@ -10,13 +10,16 @@
 \fBgit lock\fR <filename>
 .
 .SH "DESCRIPTION"
-Lock local files from version control\.
+Locks a single tracked file locally by setting the \fB\-\-skip\-worktree\fR bit in the Git index (\fBgit update\-index \-\-skip\-worktree <filename>\fR), so local working\-tree edits are ignored by Git\.
+.
+.P
+A non\-empty \fB<filename>\fR already tracked in the index is required\. If \fB<filename>\fR is omitted or empty, \fBgit lock\fR prints \fBfilename required\.\fR to stderr and exits with status \fB1\fR\. If the target file is untracked or missing from the index, \fBgit update\-index\fR fails with a non\-zero status\. Use \fBgit\-locked(1)\fR to list locked files and \fBgit\-unlock(1)\fR to unlock them\.
 .
 .SH "OPTIONS"
 <filename>
 .
 .P
-The name of the filename\.
+The path of the tracked file to mark with \fB\-\-skip\-worktree\fR\.
 .
 .SH "EXAMPLES"
 .

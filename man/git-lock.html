@@ -80,13 +80,21 @@
 
 <h2 id="DESCRIPTION">DESCRIPTION</h2>
 
-<p>  Lock local files from version control.</p>
+<p>  Locks a single tracked file locally by setting the <code>--skip-worktree</code> bit in
+  the Git index (<code>git update-index --skip-worktree &lt;filename&gt;</code>), so local
+  working-tree edits are ignored by Git.</p>
+
+<p>  A non-empty <code>&lt;filename&gt;</code> already tracked in the index is required. If
+  <code>&lt;filename&gt;</code> is omitted or empty, <code>git lock</code> prints <code>filename required.</code> to
+  stderr and exits with status <code>1</code>. If the target file is untracked or missing
+  from the index, <code>git update-index</code> fails with a non-zero status. Use
+  <span class="man-ref">git-locked<span class="s">(1)</span></span> to list locked files and <span class="man-ref">git-unlock<span class="s">(1)</span></span> to unlock them.</p>
 
 <h2 id="OPTIONS">OPTIONS</h2>
 
 <p>  &lt;filename&gt;</p>
 
-<p>  The name of the filename.</p>
+<p>  The path of the tracked file to mark with <code>--skip-worktree</code>.</p>
 
 <h2 id="EXAMPLES">EXAMPLES</h2>
 

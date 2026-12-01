@@ -1,0 +1,199 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap tests/git-lock.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 locks a tracked file with --skip-worktree and hides local edits from status",
+      "ok 2 locks a tracked file whose name contains spaces",
+      "ok 3 fails with 'filename required.' when no filename is given",
+      "ok 4 fails with 'filename required.' when an empty filename is given",
+      "ok 5 fails when the target file is untracked or missing",
+      "ok 6 fails outside a git repository"
+    ],
+    "failed": []
+  },
+  "integrity": {
+    "command": "./check_integrity.sh lock",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-lock tests/git-lock.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
+  "scenarios": [
+    {
+      "case": "lock-tracked-file",
+      "args": [
+        "config/database.yml"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "S config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": [
+        "?? untracked.txt"
+      ]
+    },
+    {
+      "case": "lock-spaced-filename",
+      "args": [
+        "my config.yml"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "H config/database.yml",
+        "S my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": [
+        "?? untracked.txt"
+      ]
+    },
+    {
+      "case": "missing-filename",
+      "args": [],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout": "",
+      "stderr": "filename required.\n",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": null
+    },
+    {
+      "case": "empty-filename",
+      "args": [
+        ""
+      ],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout": "",
+      "stderr": "filename required.\n",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": null
+    },
+    {
+      "case": "untracked-file",
+      "args": [
+        "untracked.txt"
+      ],
+      "expected_status": "nonzero",
+      "actual_status": 128,
+      "stdout": "",
+      "stderr": "fatal: Unable to mark file untracked.txt\n",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": null
+    },
+    {
+      "case": "nonexistent-file",
+      "args": [
+        "does-not-exist.txt"
+      ],
+      "expected_status": "nonzero",
+      "actual_status": 128,
+      "stdout": "",
+      "stderr": "fatal: Unable to mark file does-not-exist.txt\n",
+      "before_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "after_ls_files_v": [
+        "H config/database.yml",
+        "H my config.yml",
+        "H other.txt"
+      ],
+      "before_status_short": [
+        "?? untracked.txt"
+      ],
+      "after_status_short": [
+        "?? untracked.txt"
+      ],
+      "edited_status_short": null
+    }
+  ],
+  "failures": []
+}

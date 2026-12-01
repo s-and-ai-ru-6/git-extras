@@ -41,7 +41,7 @@ if ! curl -qsf \
   -H "X-GitHub-OTP: $MFA_CODE" \
   "https://api.github.com/repos/$owner/$project/forks"
 then
-  abort "fork failed"
+  abort "fork failed; check the repository URL, token, and access"
 fi
 
 echo "Add GitHub remote branch via SSH (you will be prompted to verify the server's credentials)? (y/n)"

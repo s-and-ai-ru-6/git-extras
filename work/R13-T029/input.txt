@@ -1,0 +1,4 @@
+Run the fork API failure check with a local curl stub; no external service is
+contacted:
+
+  bats --show-output-of-passing-tests tests/git-fork.bats

@@ -103,6 +103,8 @@
 
 <p>A personal access token is required for making the API call to create a new fork in GitHub. <a href="https://docs.github.com/en/rest/reference/repos#forks">API Documentation here</a></p>
 
+<p>If the GitHub fork request fails, the command exits with an error before changing local remotes or cloning a repository.</p>
+
 <p>Make sure the personal access token has the right <code>OAuth</code> scopes for the repo(s)</p>
 
 <p>Use <code>GITHUB_TOKEN</code> environment variable, or <code>git config --global --add git-extras.github-personal-access-token &lt;your-personal-access-token></code></p>

@@ -1,0 +1,2 @@
+The simulated fork request exits non-zero with a helpful error. The current
+branch and remotes remain unchanged, and the check rejects a zero-test run.

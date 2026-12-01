@@ -46,6 +46,9 @@ The default implementation of `merge-into` use `git checkout` and `git merge`,
 which may cause temporary change in the working tree. If you make sure your 
 branch can be merged fast-forward, add `--ff-only` to avoid files change.
 
+Tracked local modifications are stashed before the merge and restored afterward.
+Untracked files are not included in the stash and remain in the working tree.
+
 ## AUTHOR
 
 Written by spacewander &lt;<spacewanderlzx@gmail.com>&gt;

@@ -21,12 +21,20 @@ setup() {
 	printf '%s\n' 'old work' >> file
 	git stash
 	printf '%s\n' 'new' > untracked
+	before_stash="$(git stash list)"
+	printf 'arguments: git merge-into dest; stash before: %s\n' "$before_stash"
 
 	run git merge-into dest
+	printf 'exit status: %s\n' "$status"
 	assert_success
 
 	run git stash list
+	printf 'stash after: %s\n' "$output"
 	assert_output --partial 'WIP on main'
+	assert_output "$before_stash"
 	run cat file
 	assert_output 'a'
+
+	run cat untracked
+	assert_output 'new'
 }

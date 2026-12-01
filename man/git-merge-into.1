@@ -66,6 +66,9 @@ The \fBH\fR commit will record the merge result, just like what \fBgit merge\fR 
 .P
 The default implementation of \fBmerge\-into\fR use \fBgit checkout\fR and \fBgit merge\fR, which may cause temporary change in the working tree\. If you make sure your branch can be merged fast\-forward, add \fB\-\-ff\-only\fR to avoid files change\.
 .
+.P
+Tracked local modifications are stashed before the merge and restored afterward\. Untracked files are not included in the stash and remain in the working tree\.
+.
 .SH "AUTHOR"
 Written by spacewander <\fIspacewanderlzx@gmail\.com\fR>
 .

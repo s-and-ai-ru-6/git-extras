@@ -1,0 +1,3 @@
+With only an untracked file and an older stash, the real command preserves
+both. The one-condition mutant pops the older stash, so the regression
+detects it. The check rejects an empty Bats run and verifies temporary state.

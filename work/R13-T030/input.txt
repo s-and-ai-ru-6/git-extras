@@ -1,0 +1,5 @@
+Run the existing Bats regression and directly compare the real command with a
+temporary mutant that includes untracked files in the stash condition:
+
+  bats --show-output-of-passing-tests tests/git-merge-into.bats
+  python3 work/R13-T030/check.py

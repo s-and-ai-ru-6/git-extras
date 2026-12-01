@@ -1,0 +1,48 @@
+arguments: bats --show-output-of-passing-tests tests/git-merge-into.bats
+Bats exit status: 0
+Bats output:
+1..1
+ok 1 merging with only untracked files leaves an older stash alone
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-prh2ov/test/1/.git/
+# [main (root-commit) 590e22d] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# Saved working directory and index state WIP on main: 590e22d Initial commit
+# arguments: git merge-into dest; stash before: stash@{0}: WIP on main: 590e22d Initial commit
+# exit status: 0
+# stash after: stash@{0}: WIP on main: 590e22d Initial commit
+
+actual state:
+stash before: stash@{0}: WIP on main: 8c28099 initial
+stash after: stash@{0}: WIP on main: 8c28099 initial
+untracked file after: new
+mutant state:
+stash before: stash@{0}: WIP on main: 8c28099 initial
+stash after: 
+mutant exit status: 0
+repository state before: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+repository state after: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/

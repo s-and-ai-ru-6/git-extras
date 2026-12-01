@@ -1,0 +1,104 @@
+{
+  "bats_tap": [
+    "1..7",
+    "ok 1 reports version with -v and --version",
+    "ok 2 reports concise usage with -h and direct --help without installed manpages",
+    "ok 3 resolves default branch from local config --add without touching global config",
+    "ok 4 update succeeds deterministically with stubbed uname and curl",
+    "ok 5 update fails cleanly when curl dependency is missing",
+    "ok 6 update fails cleanly when curl download fails",
+    "ok 7 windows update fails cleanly when git dependency is missing"
+  ],
+  "integrity": "passed",
+  "brew_release_patch_check": "passed",
+  "checkstyle": "passed",
+  "cases": [
+    {
+      "name": "version_and_help_flags",
+      "argv": [
+        [
+          "git",
+          "extras",
+          "--version"
+        ],
+        [
+          "git-extras",
+          "--help"
+        ]
+      ],
+      "expected": {
+        "version_exit": 0,
+        "version": "7.6.0-dev",
+        "help_exit": 0
+      },
+      "actual": {
+        "version_exit": 0,
+        "version": "7.6.0-dev",
+        "help_exit": 0,
+        "help": "usage: git extras [-v,--version] [-h,--help] [update]"
+      },
+      "passed": true
+    },
+    {
+      "name": "local_config_add_isolated",
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "--add",
+        "git-extras.default-branch",
+        "topic"
+      ],
+      "before_global_config": "",
+      "after_global_config": "",
+      "expected": {
+        "exit_code": 0,
+        "default_branch": "topic",
+        "global_unchanged": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "default_branch": "topic",
+        "global_unchanged": true
+      },
+      "passed": true
+    },
+    {
+      "name": "stubbed_update_success",
+      "argv": [
+        "git",
+        "extras",
+        "update"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stdout_contains": "... updated git-extras 7.6.0-dev -> 7.6.0-dev"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "stubbed update ran for \n... updated git-extras 7.6.0-dev -> 7.6.0-dev",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_curl_dependency_fails",
+      "argv": [
+        "git",
+        "extras",
+        "update"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "ERROR: curl is required to update git-extras"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR: curl is required to update git-extras"
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

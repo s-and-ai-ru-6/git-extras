@@ -35,7 +35,11 @@ updateForWindows() {
 
 case "$1" in
   -v|--version)
-    echo $VERSION && exit 0
+    echo "$VERSION" && exit 0
+    ;;
+  -h|--help)
+    echo "usage: git extras [-v,--version] [-h,--help] [update]"
+    exit 0
     ;;
   update)
     platform=$(uname -s)
@@ -43,8 +47,17 @@ case "$1" in
       [ "${platform::5}" = "MINGW" ] || \
       [ "${platform::7}" = "MSYS_NT" ]
     then
+      if ! command -v git &>/dev/null; then
+        echo >&2 "ERROR: git is required to update git-extras"
+        exit 1
+      fi
       updateForWindows
     else
+      if ! command -v curl &>/dev/null; then
+        echo >&2 "ERROR: curl is required to update git-extras"
+        exit 1
+      fi
+      set -o pipefail
       update
     fi
     ;;

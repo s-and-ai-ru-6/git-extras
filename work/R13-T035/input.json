@@ -1,0 +1,43 @@
+[
+  {
+    "name": "version_and_help_flags",
+    "argv": [
+      [
+        "git",
+        "extras",
+        "--version"
+      ],
+      [
+        "git-extras",
+        "--help"
+      ]
+    ]
+  },
+  {
+    "name": "local_config_add_isolated",
+    "argv": [
+      "git",
+      "config",
+      "--local",
+      "--add",
+      "git-extras.default-branch",
+      "topic"
+    ]
+  },
+  {
+    "name": "stubbed_update_success",
+    "argv": [
+      "git",
+      "extras",
+      "update"
+    ]
+  },
+  {
+    "name": "missing_curl_dependency_fails",
+    "argv": [
+      "git",
+      "extras",
+      "update"
+    ]
+  }
+]

@@ -5,6 +5,8 @@
 \fBgit\-get\fR \- Clone a Git repository under a configured directory
 .SH "SYNOPSIS"
 \fBgit get\fR [\-\-nested] <url>
+.br
+\fBgit get\fR [\-h | \-\-help]
 .SH "DESCRIPTION"
 Clones a Git repository under the directory specified by the Git configuration \fBgit\-extras\.get\.clone\-path\fR
 .P
@@ -20,6 +22,10 @@ If \fB\-\-nested\fR is given and the URL cannot be parsed, an error is printed a
 .P
 When parsing the URL, userinfo (\fBuser@\fR) and the port are stripped from the host, so \fBhttps://user:secret@example\.com:8443/owner/repo\fR is cloned under \fB<clone\-path>/example\.com/owner/repo\fR\. Note that this means repositories served from the same host on different ports map to the same directory\.
 .SH "OPTIONS"
+\fB\-h\fR, \fB\-\-help\fR
+.IP
+Show usage information and exit\.
+.P
 \fB\-\-nested\fR
 .IP
 Clone the repository under \fB<clone\-path>/<host>/<owner>/<repo>\fR, derived from the structure of the repository URL\.

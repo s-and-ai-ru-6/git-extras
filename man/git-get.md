@@ -4,6 +4,7 @@ git-get(1) -- Clone a Git repository under a configured directory
 ## SYNOPSIS
 
 `git get` [--nested] &lt;url&gt;
+`git get` [-h | --help]
 
 ## DESCRIPTION
 
@@ -19,6 +20,9 @@ git-get(1) -- Clone a Git repository under a configured directory
   When parsing the URL, userinfo (`user@`) and the port are stripped from the host, so `https://user:secret@example.com:8443/owner/repo` is cloned under `<clone-path>/example.com/owner/repo`. Note that this means repositories served from the same host on different ports map to the same directory.
 
 ## OPTIONS
+
+  * `-h`, `--help`:
+    Show usage information and exit.
 
   * `--nested`:
     Clone the repository under `<clone-path>/<host>/<owner>/<repo>`, derived from the structure of the repository URL.

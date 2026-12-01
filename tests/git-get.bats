@@ -78,3 +78,47 @@ setup() {
 
 	assert [ -d "$clone_path/example.com/owner/repo/.git" ]
 }
+
+@test "no arguments prints usage and exits zero" {
+	run git get
+	assert_success
+	assert_line -p 'usage: git get [--nested] <url>'
+	assert_line -p 'usage: git get --help'
+}
+
+@test "--help anywhere in arguments prints usage and exits zero" {
+	run git get --nested --help
+	assert_success
+	assert_line -p 'usage: git get [--nested] <url>'
+}
+
+@test "--nested without a URL prints usage and fails" {
+	run git get --nested
+	assert_failure
+	assert_line -p 'usage: git get [--nested] <url>'
+}
+
+@test "fails cleanly when git-extras.get.clone-path is not configured" {
+	git config --global --unset-all git-extras.get.clone-path
+
+	run git get "$origin_path"
+	assert_failure
+	assert_line -p "ERROR: Git configuration key 'git-extras.get.clone-path' must be set to a directory to clone under"
+}
+
+@test "flat mode strips trailing slash and .git suffix" {
+	bare_origin="$BATS_TEST_TMPDIR/sample-repo.git"
+	git clone --bare -q "$PWD" "$bare_origin"
+
+	run git get "$bare_origin/"
+	assert_success
+	assert [ -d "$clone_path/sample-repo/.git" ]
+}
+
+@test "--nested strips trailing slash from https URL" {
+	git config --global url."$origin_path".insteadOf "https://example.com/owner/repo.git/"
+
+	run git get --nested "https://example.com/owner/repo.git/"
+	assert_success
+	assert [ -d "$clone_path/example.com/owner/repo/.git" ]
+}

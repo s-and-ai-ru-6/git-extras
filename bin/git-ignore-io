@@ -137,12 +137,13 @@ show_usage() {
     echo "Usage:"
     echo "  git ignore-io <types>...                    Show gitignore template"
     echo "                [-a|--append] <types>...      Append new .gitignore content to .gitignore under the current directory"
-    echo "                [-r|--replace] <types>...      Export new .gitignore to the current directory (The old one will be replaced)"
+    echo "                [-r|--replace] <types>...     Export new .gitignore to the current directory (The old one will be replaced)"
     echo "                [-l|--list-in-table]          Print available types in table format"
-    echo "                [-L|--list-alphabetically]    Print available types in alphabetical order    "
+    echo "                [-L|--list-alphabetically]    Print available types in alphabetical order"
     echo "                [-s|--search] <word>          Search word in available types"
     echo "                [-t|--show-update-time]       Show the last modified time of $default_path (where the list of available types is stored)"
     echo "                [-u|--update-list]            Update $default_path"
+    echo "                [-h|--help]                   Show this help message"
 }
 
 check_list_exist() {
@@ -157,61 +158,70 @@ check_list_exist() {
     gi_list=$(tr "," "\n" < "$default_path" 2>/dev/null)
 }
 
-check_list_exist || exit $?
 if [[ $# -eq 0 ]]; then
     show_usage
-else
-    case $1 in
-        -a|--append|-r|--replace)
-            opt=$1
-            shift
-            if [[ $# -eq 0 ]]; then
-                echo "There should be at least one type"
-                echo
-                show_usage
-                exit
-            fi
-
-            gi_to_curl=$(echo "$@" | tr " " ",")
-            case $opt in
-            -a|--append)
-                gi_append "$gi_to_curl"
-                ;;
-            -r|--replace)
-                gi_replace "$gi_to_curl"
-                ;;
-            esac
-
-            exit
-            ;;
-        -t|--show-update-time)
-            print_last_modified_time
-            ;;
-        -u|--update-list)
-            update_gi_list
-            ;;
-        -s|--search)
-            opt=$1
-            shift
-            if [[ $# -eq 0 ]]; then
-                show_usage
-                exit
-            fi
-            search "$1"
-            ;;
-        -L|--list-alphabetically)
-            print_in_alphabetical_order
-            ;;
-        -l|--list-in-table)
-            print_in_table_format
-            ;;
-        -*)
-            echo No Such option
-            show_usage
-            ;;
-        *)
-            gi_to_curl=$(echo "$@" | tr " " ",")
-            gi "$gi_to_curl"
-            ;;
-    esac
+    exit 0
 fi
+
+case $1 in
+    -h|--help)
+        show_usage
+        exit 0
+        ;;
+esac
+
+check_list_exist || exit $?
+case $1 in
+    -a|--append|-r|--replace)
+        opt=$1
+        shift
+        if [[ $# -eq 0 ]]; then
+            echo "There should be at least one type" >&2
+            echo >&2
+            show_usage >&2
+            exit 1
+        fi
+
+        gi_to_curl=$(echo "$@" | tr " " ",")
+        case $opt in
+        -a|--append)
+            gi_append "$gi_to_curl"
+            ;;
+        -r|--replace)
+            gi_replace "$gi_to_curl"
+            ;;
+        esac
+
+        exit $?
+        ;;
+    -t|--show-update-time)
+        print_last_modified_time
+        ;;
+    -u|--update-list)
+        update_gi_list
+        ;;
+    -s|--search)
+        opt=$1
+        shift
+        if [[ $# -eq 0 ]]; then
+            show_usage >&2
+            exit 1
+        fi
+        search "$1"
+        ;;
+    -L|--list-alphabetically)
+        print_in_alphabetical_order
+        ;;
+    -l|--list-in-table)
+        print_in_table_format
+        ;;
+    -*)
+        echo "No Such option" >&2
+        show_usage >&2
+        exit 1
+        ;;
+    *)
+        gi_to_curl=$(echo "$@" | tr " " ",")
+        gi "$gi_to_curl"
+        ;;
+esac

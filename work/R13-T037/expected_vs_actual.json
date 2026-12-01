@@ -1,0 +1,89 @@
+{
+  "bats_cmd": [
+    "bats",
+    "--tap",
+    "--negative-filter",
+    "dry-run previews",
+    "tests/git-scp.bats"
+  ],
+  "bats_tap": [
+    "1..4",
+    "ok 1 interactive mode aborts without syncing when declined",
+    "ok 2 complete documented --verbose usage example syncs file and stages it",
+    "ok 3 runs configured extras.scp.sanitize hook via --get-all in isolated global config",
+    "ok 4 fails cleanly when remote name is omitted or unknown"
+  ],
+  "integrity": "passed",
+  "checkstyle": "passed",
+  "cases": [
+    {
+      "name": "documented_verbose_example",
+      "argv": [
+        "git",
+        "scp",
+        "--verbose",
+        "staging"
+      ],
+      "before_status": "M app.txt",
+      "after_status": "M  app.txt",
+      "expected": {
+        "exit_code": 0,
+        "synced_content": "initial\nupdated\n",
+        "after_status": "M  app.txt"
+      },
+      "actual": {
+        "exit_code": 0,
+        "synced_content": "initial\nupdated\n",
+        "after_status": "M  app.txt"
+      },
+      "passed": true
+    },
+    {
+      "name": "sanitize_hook_get_all_isolated",
+      "argv": [
+        "git",
+        "scp",
+        "staging"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "get_all": "dos2unix",
+        "hook_arg": "app.txt"
+      },
+      "actual": {
+        "exit_code": 0,
+        "get_all": "dos2unix",
+        "hook_arg": "app.txt"
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_and_unknown_remote_fail",
+      "argv": [
+        [
+          "git",
+          "scp",
+          "--verbose"
+        ],
+        [
+          "git",
+          "scp",
+          "--verbose",
+          "missing-remote"
+        ]
+      ],
+      "expected": {
+        "empty_exit": 1,
+        "unknown_exit": 1
+      },
+      "actual": {
+        "empty_exit": 1,
+        "empty_stdout": "ERROR: Remote name is required",
+        "unknown_exit": 1,
+        "unknown_stdout": "Remote missing-remote does not exist in your git config"
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

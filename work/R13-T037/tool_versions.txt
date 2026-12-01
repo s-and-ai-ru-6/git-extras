@@ -1,0 +1,7 @@
+platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+python3: Python 3.14.8
+git: git version 2.54.0 (Apple Git-157)
+bash: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+bats: Bats 1.14.0
+rsync: openrsync: protocol version 29
+make: GNU Make 3.81

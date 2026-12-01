@@ -18,6 +18,10 @@ function _test_git_scp()
 function set_remote()
 {
 	remote=$1
+	if [ -z "$remote" ]
+	then
+		_error "Remote name is required"
+	fi
 	if [ "$(git remote | grep -c -- "^$remote$")" -eq 0 ]
 	then
 		COLOR_RED

@@ -176,6 +176,17 @@ Deleted branch pr/775 (was de6e51c)\.
 .
 .IP "" 0
 .
+.SH "TROUBLESHOOTING"
+.TP
+\fBpr number required\.\fR (exit status 1)
+No target was given (e\.g\. \fBgit pr\fR or \fBgit pr \-\-merge\fR alone)\. Supply a PR number, \fB<remote>:<number>\fR, GitHub pull request URL, or \fBclean\fR\.
+.TP
+\fB<arg> doesn\'t match the pr id pattern\.\fR (exit status 1)
+The argument did not match \fB<number>\fR, \fB<remote>:<number>\fR, or \fBhttps://<host>/<owner>/<repo>/pull/<number>\fR\. For example, passing a GitHub issue URL (\fB/issues/<number>\fR) fails; replace it with the pull request URL (\fB/pull/<number>\fR) or numeric PR ID\.
+.TP
+Fetching \fBrefs/pull/<number>/merge\fR fails with \fB\-\-merge\fR (non\-zero exit)
+GitHub only creates \fBrefs/pull/<number>/merge\fR for open, mergeable pull requests\. Retry without \fB\-\-merge\fR (\fBgit pr <number>\fR) to check out \fBrefs/pull/<number>/head\fR, or check the remote name and PR number\.
+.
 .SH "AUTHOR"
 Originally from https://gist\.github\.com/gnarf/5406589
 .

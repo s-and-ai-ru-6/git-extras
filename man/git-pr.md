@@ -98,6 +98,21 @@ To clean up old branches:
     Deleted branch pr/220 (was d34dc0f).
     Deleted branch pr/775 (was de6e51c).
 
+## TROUBLESHOOTING
+
+* **`pr number required.` (exit status 1)**:
+  No target was given (e.g. `git pr` or `git pr --merge` alone). Supply a PR
+  number, `<remote>:<number>`, GitHub pull request URL, or `clean`.
+* **`<arg> doesn't match the pr id pattern.` (exit status 1)**:
+  The argument did not match `<number>`, `<remote>:<number>`, or
+  `https://<host>/<owner>/<repo>/pull/<number>`. For example, passing a GitHub
+  issue URL (`/issues/<number>`) fails; replace it with the pull request URL
+  (`/pull/<number>`) or numeric PR ID.
+* **Fetching `refs/pull/<number>/merge` fails with `--merge` (non-zero exit)**:
+  GitHub only creates `refs/pull/<number>/merge` for open, mergeable pull
+  requests. Retry without `--merge` (`git pr <number>`) to check out
+  `refs/pull/<number>/head`, or check the remote name and PR number.
+
 ## AUTHOR
 
 Originally from https://gist.github.com/gnarf/5406589

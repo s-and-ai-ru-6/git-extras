@@ -1,0 +1,183 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap tests/git-pr.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 fails with diagnostic when PR number is missing and succeeds once supplied",
+      "ok 2 fails with diagnostic on invalid PR pattern and succeeds with pull URL",
+      "ok 3 fails with troubleshooting hint when --merge ref is absent and succeeds without --merge",
+      "ok 4 checks out --merge ref when available and cleans pr/* branches"
+    ],
+    "failed": []
+  },
+  "integrity": {
+    "command": "./check_integrity.sh pr",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-pr tests/git-pr.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
+  "scenarios": [
+    {
+      "case": "missing-pr-number",
+      "args": [],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout": "",
+      "stderr": "pr number required. Usage: git pr [-m|--merge] <number|remote:number|url> | clean\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "invalid-issue-url",
+      "args": [
+        "https://github.com/owner/repo/issues/51"
+      ],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout": "",
+      "stderr": "https://github.com/owner/repo/issues/51 doesn't match the pr id pattern. Expected <number>, <remote>:<number>, https://<host>/<owner>/<repo>/pull/<number>, or 'clean'.\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "missing-merge-ref",
+      "args": [
+        "51",
+        "--merge"
+      ],
+      "expected_status": "nonzero",
+      "actual_status": 128,
+      "stdout": "",
+      "stderr": "fatal: couldn't find remote ref refs/pull/51/merge\ngit-pr: failed to fetch 'refs/pull/51/merge' from 'origin'; --merge only works for open mergeable PRs (retry without --merge to fetch 'refs/pull/51/head').\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "corrected-pr-number",
+      "args": [
+        "51"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "From /var/folders/nt/ls62xh051kg68g4nkyrkkjr00000gn/T/tmpdl87dx5f/remote\n * [new ref]         refs/pull/51/head -> pr/51\nSwitched to branch 'pr/51'\n",
+      "before_state": {
+        "head": "main",
+        "branches": [
+          "main",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "pr/51",
+        "branches": [
+          "main",
+          "pr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "corrected-pull-url",
+      "args": [
+        "https://github.com/owner/repo/pull/51"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "Already on 'pr/51'\n",
+      "before_state": {
+        "head": "pr/51",
+        "branches": [
+          "main",
+          "pr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "pr/51",
+        "branches": [
+          "main",
+          "pr/51",
+          "topic"
+        ]
+      }
+    },
+    {
+      "case": "merge-ref-available",
+      "args": [
+        "origin:52",
+        "--merge"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout": "",
+      "stderr": "From /var/folders/nt/ls62xh051kg68g4nkyrkkjr00000gn/T/tmpdl87dx5f/remote\n * [new ref]         refs/pull/52/merge -> pr/52\nSwitched to branch 'pr/52'\n",
+      "before_state": {
+        "head": "pr/51",
+        "branches": [
+          "main",
+          "pr/51",
+          "topic"
+        ]
+      },
+      "after_state": {
+        "head": "pr/52",
+        "branches": [
+          "main",
+          "pr/51",
+          "pr/52",
+          "topic"
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

@@ -179,6 +179,23 @@ Deleted branch pr/220 (was d34dc0f).
 Deleted branch pr/775 (was de6e51c).
 </code></pre>
 
+<h2 id="TROUBLESHOOTING">TROUBLESHOOTING</h2>
+
+<ul>
+<li><strong><code>pr number required.</code> (exit status 1)</strong>:
+No target was given (e.g. <code>git pr</code> or <code>git pr --merge</code> alone). Supply a PR
+number, <code>&lt;remote&gt;:&lt;number&gt;</code>, GitHub pull request URL, or <code>clean</code>.</li>
+<li><strong><code>&lt;arg&gt; doesn't match the pr id pattern.</code> (exit status 1)</strong>:
+The argument did not match <code>&lt;number&gt;</code>, <code>&lt;remote&gt;:&lt;number&gt;</code>, or
+<code>https://&lt;host&gt;/&lt;owner&gt;/&lt;repo&gt;/pull/&lt;number&gt;</code>. For example, passing a GitHub
+issue URL (<code>/issues/&lt;number&gt;</code>) fails; replace it with the pull request URL
+(<code>/pull/&lt;number&gt;</code>) or numeric PR ID.</li>
+<li><strong>Fetching <code>refs/pull/&lt;number&gt;/merge</code> fails with <code>--merge</code> (non-zero exit)</strong>:
+GitHub only creates <code>refs/pull/&lt;number&gt;/merge</code> for open, mergeable pull
+requests. Retry without <code>--merge</code> (<code>git pr &lt;number&gt;</code>) to check out
+<code>refs/pull/&lt;number&gt;/head</code>, or check the remote name and PR number.</li>
+</ul>
+
 <h2 id="AUTHOR">AUTHOR</h2>
 
 <p>Originally from https://gist.github.com/gnarf/5406589</p>

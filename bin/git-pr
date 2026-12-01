@@ -12,10 +12,19 @@ pull() {
     ref="refs/pull/$id/merge"
   fi
 
-  git fetch -fu "$remote" "$ref:$branch" && \
-  git checkout "$branch" && \
-  git config --local --replace "branch.$branch.merge" "$ref" && \
-  git config --local --replace "branch.$branch.remote" "$remote"
+  if git fetch -fu "$remote" "$ref:$branch"; then
+    git checkout "$branch" && \
+    git config --local --replace "branch.$branch.merge" "$ref" && \
+    git config --local --replace "branch.$branch.remote" "$remote"
+  else
+    local rc=$?
+    if [ -n "$TO_MERGE" ]; then
+      echo "git-pr: failed to fetch '$ref' from '$remote'; --merge only works for open mergeable PRs (retry without --merge to fetch 'refs/pull/$id/head')." >&2
+    else
+      echo "git-pr: failed to fetch '$ref' from '$remote'; verify the remote name and PR number." >&2
+    fi
+    return "$rc"
+  fi
 }
 
 pull_pr_if_matched() {
@@ -33,7 +42,7 @@ pull_pr_if_matched() {
     return $?
   fi
 
-  echo "$1 doesn't match the pr id pattern."
+  echo "$1 doesn't match the pr id pattern. Expected <number>, <remote>:<number>, https://<host>/<owner>/<repo>/pull/<number>, or 'clean'." >&2
   return 1
 }
 
@@ -51,7 +60,10 @@ for arg in "$@"; do
     shift
 done
 
-test -z "$1" && echo "pr number required." 1>&2 && exit 1
+if [ -z "$1" ]; then
+  echo "pr number required. Usage: git pr [-m|--merge] <number|remote:number|url> | clean" >&2
+  exit 1
+fi
 
 if test "$1" = "clean"; then
   git for-each-ref refs/heads/pr/* --format='%(refname)' | while read -r ref; do

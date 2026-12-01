@@ -13,11 +13,11 @@ git-extras(1) -- Awesome GIT utilities
 
   -h, --help
 
-  Show this help. This option can also be used for any of the extras commands.
+  Show this help. Invoking `git extras -h` or `git-extras --help` directly prints concise usage even if manual pages are not installed. This option can also be used for any of the extras commands.
 
   update
 
-  Self update.
+  Self update. Requires `curl` on Unix-like systems (or `git` on Windows) and exits non-zero if the dependency is missing or the download fails.
 
 ## ENVIRONMENT AND CONFIGURATION VARIABLES
 

@@ -12,11 +12,11 @@ Show git\-extras version number\.
 .P
 \-h, \-\-help
 .P
-Show this help\. This option can also be used for any of the extras commands\.
+Show this help\. Invoking \fBgit extras \-h\fR or \fBgit\-extras \-\-help\fR directly prints concise usage even if manual pages are not installed\. This option can also be used for any of the extras commands\.
 .P
 update
 .P
-Self update\.
+Self update\. Requires \fBcurl\fR on Unix\-like systems (or \fBgit\fR on Windows) and exits non\-zero if the dependency is missing or the download fails\.
 .SH "ENVIRONMENT AND CONFIGURATION VARIABLES"
 \fBgit config \-\-add git\-extras\.default\-branch $BRANCH\fR
 .P

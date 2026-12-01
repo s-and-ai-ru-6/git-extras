@@ -1,0 +1,86 @@
+arguments: bats --show-output-of-passing-tests tests/git-release.bats
+exit status: 0
+repository state before: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+repository state after: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+stdout:
+1..4
+ok 1 rejects extra positional arguments before creating a release
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/1/.git/
+# [main (root-commit) 6f918f2] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/1/remote.git/
+# To /var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/1/remote.git
+#  * [new branch]      main -> main
+# branch 'main' set up to track 'origin/main'.
+# arguments: git release 1.0.0 unexpected
+# exit status: 1
+# tags before: ; tags after:
+# HEAD before: 6f918f24a62c6ab7a3e0ca08f2af37b37a9942de; HEAD after: 6f918f24a62c6ab7a3e0ca08f2af37b37a9942de
+ok 2 requires a value for options that take an argument
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/2/.git/
+# [main (root-commit) 6f918f2] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/2/remote.git/
+# To /var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/2/remote.git
+#  * [new branch]      main -> main
+# branch 'main' set up to track 'origin/main'.
+# arguments: git release -m
+# exit status: 1
+ok 3 accepts the minimum tag argument and rejects conflicting signing options
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/3/.git/
+# [main (root-commit) bcb6bee] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/3/remote.git/
+# To /var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/3/remote.git
+#  * [new branch]      main -> main
+# branch 'main' set up to track 'origin/main'.
+# arguments: git release 1.0.0
+# exit status: 0
+# tags after minimum invocation: 1.0.0
+# arguments: git release -s -u test-key 2.0.0
+# exit status: 1
+ok 4 preserves hook argument boundaries after the separator
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/4/.git/
+# [main (root-commit) bcb6bee] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/4/remote.git/
+# To /var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-JsGdtK/test/4/remote.git
+#  * [new branch]      main -> main
+# branch 'main' set up to track 'origin/main'.
+# arguments: git release 1.0.0 -- 'two words' '*'
+# exit status: 0
+# pre-release hook arguments: 1.0.0
+# two words
+# *
+# post-release hook arguments: 1.0.0
+# two words
+# *
+stderr:

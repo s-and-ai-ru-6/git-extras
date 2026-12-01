@@ -1,0 +1,4 @@
+Python: Python 3.9.6
+Git: git version 2.55.0
+Bats: Bats 1.14.0
+Bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)

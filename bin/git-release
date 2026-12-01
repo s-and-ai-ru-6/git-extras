@@ -24,42 +24,57 @@ exit_with_msg() {
     exit 1
 }
 
+require_option_value() {
+  if test $# -lt 2 || test -z "$2"; then
+    exit_with_msg "option '$1' requires a value"
+  fi
+}
+
 if test $# -gt 0; then
   remote=''
+  hook_args=()
 
   # check for flags
   while test $# != 0
   do
     case "$1" in
     -c) need_changelog=true;;
-    -r) remote=$2; shift ;;
-    -m) msg=$2; shift ;;
+    -r) require_option_value "$1" "$2"; remote=$2; shift ;;
+    -m) require_option_value "$1" "$2"; msg=$2; shift ;;
     -s)
       test -n "$keyid" &&
           exit_with_msg "Please use '-s' OR '-u'"
       sign=true
       ;;
     -u)
+      require_option_value "$1" "$2"
       test -n "$sign" &&
           exit_with_msg "Please use '-s' OR '-u'"
       keyid=$2
       shift
       ;;
     --semver)
-      test -z "$2" &&
+      test -n "$2" ||
           exit_with_msg "major/minor/patch required for --semver option"
       semver=$2
       shift
       ;;
     --prefix)
-      test -z "$2" &&
+      test -n "$2" ||
           exit_with_msg "prefix string required for --prefix option"
       prefix="$2"
       shift
       ;;
     --no-empty-commit) no_empty_commit=true;;
-    --) shift; hook_args="$hook_args $*"; break;;
-    *) test -z "$version" && version=$1 ;;
+    --) shift; hook_args=("$@"); break;;
+    -*)
+      exit_with_msg "unknown option: $1"
+      ;;
+    *)
+      test -z "$version" ||
+          exit_with_msg "only one release tag may be specified"
+      version=$1
+      ;;
     esac
 
     shift
@@ -67,6 +82,8 @@ if test $# -gt 0; then
   done
 
   if [ -n "$semver" ]; then
+    test -z "$version" ||
+        exit_with_msg "specify a tagname OR --semver, not both"
     if [ -z "$(git tag)" ]; then
       echo "there is no tag in the git repo" 1>&2
       exit 1
@@ -98,14 +115,15 @@ if test $# -gt 0; then
     esac
   fi
 
-  hook_args="$version"
+  test -n "$version" || exit_with_msg "tag required"
+
+  hook_args=("$version" "${hook_args[@]}")
 
   if [ -z "$msg" ]; then
     msg="Release ${version}"
   fi
 
-  # shellcheck disable=SC2086
-  hook pre-release $hook_args \
+  hook pre-release "${hook_args[@]}" \
     || exit_with_msg "pre-release hook failed! Cancelling release."
   echo "... releasing $version"
   if [ "$need_changelog" = true ]; then
@@ -127,11 +145,10 @@ if test $# -gt 0; then
     sign_args=("-u" "$keyid")
   fi
 
-  # shellcheck disable=SC2086
-  git tag "${sign_args[@]}" $version -a -m "$msg" \
+  git tag "${sign_args[@]}" "$version" -a -m "$msg" \
     && git push $remote --tags \
     && git push $remote \
-    && hook post-release $hook_args \
+    && hook post-release "${hook_args[@]}" \
     && echo "... complete"
 else
   echo "tag required" 1>&2 && exit 1

@@ -1,0 +1,5 @@
+Run the release Bats tests covering a minimal tag invocation, missing values,
+extra positional arguments, conflicting signing flags, and hook arguments with
+spaces and wildcard characters:
+
+  bats --show-output-of-passing-tests tests/git-release.bats

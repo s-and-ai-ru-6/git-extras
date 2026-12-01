@@ -1,0 +1,4 @@
+The minimum `git release <tag>` invocation succeeds against a local bare remote.
+Missing option values, extra tag arguments, and simultaneous `-s`/`-u` fail
+without creating an unintended tag. Hook arguments after `--` retain their
+individual boundaries in both hooks. The check rejects a zero-test run.

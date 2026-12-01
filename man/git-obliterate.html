@@ -76,33 +76,57 @@
 
 <h2 id="SYNOPSIS">SYNOPSIS</h2>
 
-<p>git obliterate &lt;files...&gt; [-- &lt;rev-list options...&gt;]</p>
+<p><code>git obliterate</code> &lt;files...&gt; [-- &lt;rev-list options...&gt;]</p>
 
 <h2 id="DESCRIPTION">DESCRIPTION</h2>
 
 <p>Completely remove some files from the repository, including past commits and tags.
-WARNING! This command will rewrite the history similar to <code>git rebase</code>(though it affects more). The rewritten history will have different object names for all the objects and will not converge with the original branch. So <strong>avoid using it on commits that you shared</strong>.
+WARNING! This command will rewrite the history similar to <code>git rebase</code> (though it affects more). The rewritten history will have different object names for all the objects and will not converge with the original branch. So <strong>avoid using it on commits that you shared</strong>.
 And it will mess up stash, so <strong>don't have stash when you run <code>git obliterate</code></strong>.</p>
+
+<p>At least one file path must appear before <code>--</code>; otherwise <code>git obliterate</code> prints <code>file required.</code> to stderr and exits with status <code>1</code>. Without <code>--</code>, it rewrites <code>--all</code> refs and stores backup refs under <code>refs/original/</code>.</p>
 
 <h2 id="OPTIONS">OPTIONS</h2>
 
-<p>You can pass rev-list options to indicate the range of commits affected. Those options need to be separated with '--' before them. Run <code>git help rev-list</code> to see the acceptable options.</p>
+<p>  &lt;files...&gt;</p>
 
-<h2 id="Examples">Examples</h2>
+<p>  One or more file paths to remove from the selected commits (passed before <code>--</code>).</p>
 
-<p>  Remove .secret from the repository:</p>
+<p>  -- &lt;rev-list options...&gt;</p>
 
-<pre><code>$ git obliterate .secret
+<p>  Rev-list options indicating the range of commits affected, separated from <code>&lt;files...&gt;</code> with <code>--</code>. Run <code>git help rev-list</code> to see the acceptable options.</p>
+
+<h2 id="EXAMPLES">EXAMPLES</h2>
+
+<p>  Create a repository with <code>.secret</code> in commit history, obliterate it across the repository, and verify both the output and the resulting history:</p>
+
+<pre><code>$ git init --initial-branch main
+$ echo keep &gt; keep.txt
+$ git add keep.txt &amp;&amp; git commit -m "A: add keep.txt"
+$ echo secret &gt; .secret
+$ git add .secret &amp;&amp; git commit -m "B: add .secret"
+$ echo v2 &gt;&gt; keep.txt
+$ git commit -am "C: update keep.txt"
+$ git log --oneline main
+... C: update keep.txt
+... B: add .secret
+... A: add keep.txt
+$ git obliterate .secret
+Rewrite ... (1/3) ...
+Rewrite ... (2/3) ...    rm '.secret'
+Rewrite ... (3/3) ...    rm '.secret'
+Ref 'refs/heads/main' was rewritten
+$ git log --oneline main
+... C: update keep.txt
+... A: add keep.txt
+$ git log --oneline -- .secret
+$ test ! -e .secret &amp;&amp; echo "removed"
+removed
 </code></pre>
 
-<p>  Remove .secret from commits between origin and feature:</p>
+<p>  Remove <code>.secret</code> only from commits on <code>topic</code> that are not on <code>main</code>:</p>
 
-<pre><code>$ git obliterate .secret -- feature ^origin
-</code></pre>
-
-<p>  Remove .secret from commit abcdefg to commit 1234567</p>
-
-<pre><code>$ git obliterate .secret -- abcdefg..1234567
+<pre><code>$ git obliterate .secret -- topic ^main
 </code></pre>
 
 <h2 id="AUTHOR">AUTHOR</h2>

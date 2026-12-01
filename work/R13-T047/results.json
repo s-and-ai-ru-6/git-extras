@@ -1,0 +1,193 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap tests/git-obliterate.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 documented usage example: obliterates .secret from history and working tree",
+      "ok 2 restricts obliterate to rev-list range after --",
+      "ok 3 obliterates multiple files passed before --",
+      "ok 4 fails with 'file required.' when no file argument is given",
+      "ok 5 fails with 'file required.' when only -- and a range are given",
+      "ok 6 fails outside a git repository"
+    ],
+    "failed": []
+  },
+  "integrity": {
+    "command": "./check_integrity.sh obliterate",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-obliterate tests/git-obliterate.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
+  "docs": {
+    "md_has_example": true,
+    "md_has_failure_doc": true,
+    "roff_synced": true,
+    "html_synced": true
+  },
+  "scenarios": [
+    {
+      "case": "usage-example-obliterate-all",
+      "args": [
+        ".secret"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout_lines": [
+        "Rewrite 3757de238f2f550f96cc67cd588d9d03c4156329 (1/4) (0 seconds passed, remaining 0 predicted)    ",
+        "Rewrite bbbefb595bf19c8627fb31d22f3255fd95f6ed18 (2/4) (0 seconds passed, remaining 0 predicted)    rm '.secret'",
+        "",
+        "Rewrite ca34518b188af8adb346e314ba732bfaf6c01567 (3/4) (0 seconds passed, remaining 0 predicted)    rm '.secret'",
+        "",
+        "Rewrite 556978fe859a49cf7e61b9e40a8a27a941690e9a (4/4) (0 seconds passed, remaining 0 predicted)    rm '.secret'",
+        "",
+        "Ref 'refs/heads/main' was rewritten",
+        "Ref 'refs/heads/topic' was rewritten",
+        "Ref 'refs/remotes/origin/main' was rewritten",
+        "Ref 'refs/remotes/origin/topic' was rewritten"
+      ],
+      "stderr_lines": [],
+      "before": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "secret_exists": true
+      },
+      "after": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "A: add keep.txt"
+        ],
+        "target_log_subjects": [],
+        "secret_exists": false,
+        "main_secret_log_subjects": []
+      }
+    },
+    {
+      "case": "range-after-double-dash",
+      "args": [
+        "topic.secret",
+        "--",
+        "topic",
+        "^main"
+      ],
+      "expected_status": 0,
+      "actual_status": 0,
+      "stdout_lines": [
+        "Rewrite 038e56147690dc0ebeab359cec83444dd5588028 (1/1) (0 seconds passed, remaining 0 predicted)    rm 'topic.secret'",
+        "",
+        "Ref 'refs/heads/topic' was rewritten"
+      ],
+      "stderr_lines": [],
+      "before": {
+        "branch": "topic",
+        "log_subjects": [
+          "D: add topic.secret",
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "secret_exists": true
+      },
+      "after": {
+        "branch": "topic",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "target_log_subjects": [],
+        "secret_exists": true,
+        "main_secret_log_subjects": [
+          "B: add .secret"
+        ]
+      }
+    },
+    {
+      "case": "missing-file-arg",
+      "args": [],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout_lines": [],
+      "stderr_lines": [
+        "file required."
+      ],
+      "before": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "secret_exists": true
+      },
+      "after": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "target_log_subjects": [
+          "B: add .secret"
+        ],
+        "secret_exists": true,
+        "main_secret_log_subjects": [
+          "B: add .secret"
+        ]
+      }
+    },
+    {
+      "case": "only-double-dash-and-range",
+      "args": [
+        "--",
+        "main"
+      ],
+      "expected_status": 1,
+      "actual_status": 1,
+      "stdout_lines": [],
+      "stderr_lines": [
+        "file required."
+      ],
+      "before": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "secret_exists": true
+      },
+      "after": {
+        "branch": "main",
+        "log_subjects": [
+          "C: update keep.txt",
+          "B: add .secret",
+          "A: add keep.txt"
+        ],
+        "target_log_subjects": [
+          "B: add .secret"
+        ],
+        "secret_exists": true,
+        "main_secret_log_subjects": [
+          "B: add .secret"
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

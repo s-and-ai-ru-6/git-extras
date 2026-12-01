@@ -1,0 +1,35 @@
+[
+  {
+    "name": "documented_verbose_example",
+    "argv": [
+      "git",
+      "scp",
+      "--verbose",
+      "staging"
+    ]
+  },
+  {
+    "name": "sanitize_hook_get_all_isolated",
+    "argv": [
+      "git",
+      "scp",
+      "staging"
+    ]
+  },
+  {
+    "name": "missing_and_unknown_remote_fail",
+    "argv": [
+      [
+        "git",
+        "scp",
+        "--verbose"
+      ],
+      [
+        "git",
+        "scp",
+        "--verbose",
+        "missing-remote"
+      ]
+    ]
+  }
+]

@@ -87,6 +87,32 @@ Internally this script uses `rsync` and not `scp` as the name suggests.
         git diff --name-only 4.8.3 4.8.2 app/code/community app/design skin/ | xargs git scp $dest
     done;
 
+ Complete end-to-end example (setup, command, output, and state verification):
+
+    # 1. Setup a repository and local staging remote directory
+    $ git init --initial-branch main work && cd work
+    $ git config user.name "Demo" && git config user.email "demo@example.com"
+    $ printf '%s\n' 'initial' > app.txt
+    $ git add app.txt && git commit -m "Initial commit"
+    $ mkdir -p ../staging-dir
+    $ git remote add staging ../staging-dir
+    $ printf '%s\n' 'updated' >> app.txt
+
+    # 2. Run git scp with --verbose
+    $ git scp --verbose staging
+    diff --git a/app.txt b/app.txt
+    ...
+    +updated
+    Pushing to staging (../staging-dir)
+    app.txt
+
+    # 3. Verify destination file contents and staged index state
+    $ cat ../staging-dir/app.txt
+    initial
+    updated
+    $ git status --short
+    M  app.txt
+
 ## AUTHOR
 
 Written by Chern Jie &lt;<lim@chernjie.com>&gt;

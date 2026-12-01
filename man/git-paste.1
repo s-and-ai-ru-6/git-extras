@@ -10,7 +10,7 @@ Send patches to pastebin for chat conversations using pastebinit\. The syntax hi
 .SH "OPTIONS"
 <git format\-patch options>
 .P
-All options are passed directly to \fBgit format\-patch\fR\. Given no arguments, \fBgit paste\fR passes \fB@{u}\fR to \fBgit format\-patch\fR\.
+All options and positional arguments are passed directly to \fBgit format\-patch\fR with their quoting and boundaries preserved (including paths containing spaces or wildcard characters)\. Given no arguments, \fBgit paste\fR passes \fB@{u}\fR to \fBgit format\-patch\fR\.
 .SH "CONFIGURATION"
 The pastebinit software chooses the most appropriate pastebin site for your operating system and the pastebinit documentation \fI\%https://manpages\.debian\.org/pastebinit\fR contains details of how to configure it to use a different site\.
 .SH "EXAMPLES"
@@ -33,6 +33,13 @@ Pastebin the latest three commits:
 .IP "" 4
 .nf
 $ git paste \-3
+.fi
+.IP "" 0
+.P
+Pastebin a patch limited to a path containing spaces or a literal wildcard:
+.IP "" 4
+.nf
+$ git paste \-1 \-\- \'dir with spaces/file\.txt\' \':(literal)wild*card\.txt\'
 .fi
 .IP "" 0
 .SH "AUTHOR"

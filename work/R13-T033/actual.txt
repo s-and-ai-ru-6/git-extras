@@ -1,0 +1,56 @@
+arguments: bats --show-output-of-passing-tests tests/git-stamp.bats
+exit status: 0
+repository state before: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+repository state after: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+stdout:
+1..2
+ok 1 appends stamps and replaces only the matching identifier
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-1hhj3b/test/1/.git/
+# [main (root-commit) 80d1ac7] Fix timezone bug
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# arguments: git stamp Issue FOO-123
+# exit status: 0
+# arguments: git stamp Review https://reviews.example.test/456
+# message before replacement: Fix timezone bug
+#
+# Issue FOO-123
+#
+# Review https://reviews.example.test/456
+# arguments: git stamp --replace issue BAR-456
+# exit status: 0
+# message after replacement: Fix timezone bug
+#
+# Review https://reviews.example.test/456
+#
+# issue BAR-456
+ok 2 replacement treats the identifier literally and preserves similar identifiers
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-1hhj3b/test/2/.git/
+# [main (root-commit) 3f11ddb] Fix timezone bug
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+stderr:

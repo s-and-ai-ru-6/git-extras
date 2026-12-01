@@ -13,6 +13,7 @@ The command appends a message with its identifier to the last commit message.
 By default all stamps are appended as a new paragraph to the commit message.  
 You can change this behavior by using the --replace flag.  
 With this flag, all the related stamps with the same identifier will be removed first before the new one gets appended.
+Identifiers are matched case insensitively as the first word on a line; other identifiers are preserved.
 
 `WARNING!` If a commit message without stamp have a line starting with the same identifier, it will be interpreted as a stamp
 

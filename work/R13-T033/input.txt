@@ -1,0 +1,4 @@
+Run the stamp Bats tests covering append, case-insensitive replacement, and
+preservation of unrelated and regex-similar identifiers:
+
+  bats --show-output-of-passing-tests tests/git-stamp.bats

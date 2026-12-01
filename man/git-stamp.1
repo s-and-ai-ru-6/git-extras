@@ -14,7 +14,7 @@ By default all stamps are appended as a new paragraph to the commit message\.
 .br
 You can change this behavior by using the \-\-replace flag\.
 .br
-With this flag, all the related stamps with the same identifier will be removed first before the new one gets appended\.
+With this flag, all the related stamps with the same identifier will be removed first before the new one gets appended\. Identifiers are matched case insensitively as the first word on a line; other identifiers are preserved\.
 .P
 \fBWARNING!\fR If a commit message without stamp have a line starting with the same identifier, it will be interpreted as a stamp
 .SH "OPTIONS"

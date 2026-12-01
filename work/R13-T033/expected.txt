@@ -1,0 +1,4 @@
+Appending stamps updates the final commit message. Replacing `Issue` with
+`issue` removes only the matching identifier and preserves `Review`; a regex
+metacharacter in an identifier is matched literally. The check rejects a
+zero-test run.

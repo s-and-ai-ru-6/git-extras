@@ -37,8 +37,15 @@ stamp() {
   if ${REPLACE}; then
     # remove previous stamps with same ID from the commit message
     commit_msg=$(
-      echo "${commit_msg}" \
-        | grep --ignore-case --invert-match "^${ID}\b" \
+      printf '%s\n' "${commit_msg}" \
+        | STAMP_IDENTIFIER="${ID}" awk '
+          BEGIN { id = tolower(ENVIRON["STAMP_IDENTIFIER"]) }
+          {
+            identifier = $0
+            sub(/[[:space:]].*$/, "", identifier)
+            if (tolower(identifier) != id) print
+          }
+        ' \
         | cat -s
     )
   fi

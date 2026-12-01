@@ -19,7 +19,7 @@ Defaults to `$(git config user.name)`.
 
 -m depth
 
-The depth of recursive directory search. Defaults to 1.
+The depth of recursive directory search. Defaults to 1. The value must be a non-negative integer; invalid values are rejected.
 
 -L
 
@@ -27,7 +27,7 @@ Enable the inclusion of symbolic links in recursive directory search.
 
 -d days-ago
 
-The start of commit history. Defaults to 1, means "1 days ago".
+The start of commit history. Defaults to 1, means "1 days ago". The value must be a positive integer; invalid values are rejected.
 
 -w <weekstart-weekend>
 

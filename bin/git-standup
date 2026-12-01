@@ -84,6 +84,10 @@ while getopts "hgfF:Bd:a:w:m:D:n:L" opt; do
         d)
             test -n "$RANGE_SPECIFIED" && warn "-d option is conflict with -w"
             RANGE_SPECIFIED=yes
+            if [[ ! "$OPTARG" =~ ^[0-9]+$ ]]; then
+                >&2 echo "Specify a positive number of days with -d"
+                exit 1
+            fi
             if [ "$OPTARG" -lt 1 ]; then
                 >&2 echo "Specify days less than one is invalid"
                 exit 1
@@ -114,6 +118,10 @@ while getopts "hgfF:Bd:a:w:m:D:n:L" opt; do
             FETCH_LAST_COMMIT=true
             ;;
         m)
+            if [[ ! "$OPTARG" =~ ^[0-9]+$ ]]; then
+                >&2 echo "Specify a non-negative directory depth with -m"
+                exit 1
+            fi
             MAXDEPTH=$((OPTARG + 1))
             if [ "$MAXDEPTH" -lt 1 ]; then
                 >&2 echo "Specify depth less than one is invalid"

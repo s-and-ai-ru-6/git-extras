@@ -1,0 +1,3 @@
+Run invalid day/depth invocations and the corrected successful day range:
+
+  bats --show-output-of-passing-tests tests/git-standup.bats

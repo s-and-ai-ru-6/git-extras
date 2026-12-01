@@ -1,0 +1,52 @@
+arguments: bats --show-output-of-passing-tests tests/git-standup.bats
+exit status: 0
+repository state before: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+repository state after: M bin/git-fork
+ M man/git-fork.1
+ M man/git-fork.html
+ M man/git-fork.md
+ M man/git-standup.1
+ M man/git-standup.html
+ M man/git-standup.md
+ M tests/git-fork.bats
+ M tests/git-merge-into.bats
+ M tests/git-release.bats
+ M tests/git-stamp.bats
+ M tests/git-standup.bats
+?? work/
+stdout:
+1..3
+ok 1 reports non-numeric day ranges as an invalid invocation
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-PeaYkJ/test/1/.git/
+# [main (root-commit) 1418394] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# arguments: git standup -d yesterday
+# exit status: 1
+ok 2 reports non-numeric directory depths as an invalid invocation
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-PeaYkJ/test/2/.git/
+# [main (root-commit) b1b9d8c] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# arguments: git standup -m deep
+# exit status: 1
+ok 3 corrects the invalid day range with a successful invocation
+# Initialized empty Git repository in /private/var/folders/gf/7gwks7fj3_dfqhtzf6_pfc1m0000gn/T/bats-run-PeaYkJ/test/3/.git/
+# [main (root-commit) b1b9d8c] Initial commit
+#  1 file changed, 1 insertion(+)
+#  create mode 100644 file
+# arguments: git standup -d 1
+# exit status: 0
+stderr:

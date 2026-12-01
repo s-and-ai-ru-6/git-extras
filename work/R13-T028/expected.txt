@@ -1,0 +1,3 @@
+Non-numeric `-d` and `-m` values exit non-zero with actionable diagnostics.
+`git standup -d 1` succeeds after correcting the invalid range. The check
+rejects a zero-test run.

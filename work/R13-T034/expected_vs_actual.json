@@ -1,0 +1,130 @@
+{
+  "bats_tap": [
+    "1..5",
+    "ok 1 passes @{u} when invoked without arguments",
+    "ok 2 preserves quoted paths with spaces and literal wildcards without expanding unrelated files",
+    "ok 3 forwards exact argument boundaries to git format-patch without shell expansion",
+    "ok 4 fails cleanly when pastebinit is missing",
+    "ok 5 fails when no upstream is configured and no arguments are given"
+  ],
+  "integrity": "passed",
+  "checkstyle": "passed",
+  "cases": [
+    {
+      "name": "quoted_space_and_wildcard_patch",
+      "argv": [
+        "git",
+        "paste",
+        "--subject-prefix=RFC *",
+        "main..topic",
+        "--",
+        "dir with spaces/my file.txt",
+        ":(literal)wild*card.txt"
+      ],
+      "before_status": "",
+      "after_status": "",
+      "expected": {
+        "exit_code": 0,
+        "stdout": "https://paste.local/123",
+        "pastebinit_args": [
+          "-f",
+          "diff"
+        ],
+        "contains": [
+          "dir with spaces/my file.txt",
+          "wild*card.txt"
+        ],
+        "excludes": [
+          "wild1card.txt",
+          "unrelated.txt"
+        ]
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "https://paste.local/123",
+        "stderr": "",
+        "pastebinit_args": [
+          "-f",
+          "diff"
+        ],
+        "patch_has_spaced": true,
+        "patch_has_wildcard": true,
+        "patch_has_wild1card": false,
+        "patch_has_unrelated": false
+      },
+      "passed": true
+    },
+    {
+      "name": "exact_argv_boundaries_no_glob",
+      "argv": [
+        "git-paste",
+        "--subject-prefix=RFC *",
+        "main..topic",
+        "--",
+        "dir with spaces/my file.txt",
+        "wild*.txt"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "git_argv": [
+          "format-patch",
+          "--stdout",
+          "--subject-prefix=RFC *",
+          "main..topic",
+          "--",
+          "dir with spaces/my file.txt",
+          "wild*.txt"
+        ]
+      },
+      "actual": {
+        "exit_code": 0,
+        "git_argv": [
+          "format-patch",
+          "--stdout",
+          "--subject-prefix=RFC *",
+          "main..topic",
+          "--",
+          "dir with spaces/my file.txt",
+          "wild*.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_pastebinit_fails",
+      "argv": [
+        "git",
+        "paste",
+        "-1"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr_contains": "To run 'git paste', you need to install pastebinit in your system"
+      },
+      "actual": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "To run 'git paste', you need to install pastebinit in your system"
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_upstream_fails",
+      "argv": [
+        "git",
+        "paste"
+      ],
+      "expected": {
+        "exit_code_nonzero": true,
+        "stderr_contains": "no upstream configured"
+      },
+      "actual": {
+        "exit_code": 128,
+        "stdout": "https://paste.local/123",
+        "stderr": "fatal: no upstream configured for branch 'topic'"
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

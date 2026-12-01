@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -e
 set -o pipefail
+# Disable pathname expansion so wildcard arguments keep their literal boundaries.
+set -f
 
 if ! command -v pastebinit &>/dev/null; then
     echo >&2 "To run 'git paste', you need to install pastebinit in your system"
     exit 1
 fi
 
-test $# -ne 0 || set -- '@{u}'
+if [ "$#" -eq 0 ]; then
+    set -- '@{u}'
+fi
+
 git format-patch --stdout "$@" | pastebinit -f diff

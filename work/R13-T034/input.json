@@ -1,0 +1,40 @@
+[
+  {
+    "name": "quoted_space_and_wildcard_patch",
+    "argv": [
+      "git",
+      "paste",
+      "--subject-prefix=RFC *",
+      "main..topic",
+      "--",
+      "dir with spaces/my file.txt",
+      ":(literal)wild*card.txt"
+    ]
+  },
+  {
+    "name": "exact_argv_boundaries_no_glob",
+    "argv": [
+      "git-paste",
+      "--subject-prefix=RFC *",
+      "main..topic",
+      "--",
+      "dir with spaces/my file.txt",
+      "wild*.txt"
+    ]
+  },
+  {
+    "name": "missing_pastebinit_fails",
+    "argv": [
+      "git",
+      "paste",
+      "-1"
+    ]
+  },
+  {
+    "name": "missing_upstream_fails",
+    "argv": [
+      "git",
+      "paste"
+    ]
+  }
+]

@@ -89,8 +89,10 @@
 
 <p>  &lt;git format-patch options&gt;</p>
 
-<p>  All options are passed directly to <code>git format-patch</code>.
-  Given no arguments, <code>git paste</code> passes <code>@{u}</code> to <code>git format-patch</code>.</p>
+<p>  All options and positional arguments are passed directly to <code>git format-patch</code>
+  with their quoting and boundaries preserved (including paths containing spaces
+  or wildcard characters). Given no arguments, <code>git paste</code> passes <code>@{u}</code> to
+  <code>git format-patch</code>.</p>
 
 <h2 id="CONFIGURATION">CONFIGURATION</h2>
 
@@ -114,6 +116,11 @@ $ git paste @{u}
 <p> Pastebin the latest three commits:</p>
 
 <pre><code>$ git paste -3
+</code></pre>
+
+<p> Pastebin a patch limited to a path containing spaces or a literal wildcard:</p>
+
+<pre><code>$ git paste -1 -- 'dir with spaces/file.txt' ':(literal)wild*card.txt'
 </code></pre>
 
 <h2 id="AUTHOR">AUTHOR</h2>

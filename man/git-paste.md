@@ -14,8 +14,10 @@ git-paste(1) -- Send patches to pastebin for chat conversations
 
   &lt;git format-patch options&gt;
 
-  All options are passed directly to `git format-patch`.
-  Given no arguments, `git paste` passes `@{u}` to `git format-patch`.
+  All options and positional arguments are passed directly to `git format-patch`
+  with their quoting and boundaries preserved (including paths containing spaces
+  or wildcard characters). Given no arguments, `git paste` passes `@{u}` to
+  `git format-patch`.
 
 ## CONFIGURATION
 
@@ -37,6 +39,10 @@ git-paste(1) -- Send patches to pastebin for chat conversations
  Pastebin the latest three commits:
 
     $ git paste -3
+
+ Pastebin a patch limited to a path containing spaces or a literal wildcard:
+
+    $ git paste -1 -- 'dir with spaces/file.txt' ':(literal)wild*card.txt'
 
 ## AUTHOR
 

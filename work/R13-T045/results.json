@@ -1,0 +1,126 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)",
+    "bats": "Bats 1.14.0",
+    "python": "3.9.6"
+  },
+  "bats": {
+    "command": "bats --tap tests/git-gh-pages.bats",
+    "exit_status": 0,
+    "passed": [
+      "ok 1 creates gh-pages with index.html, stashes local changes and pushes",
+      "ok 2 stops before pushing when the gh-pages branch already exists",
+      "ok 3 exits with 127 and a clear message when git is not on PATH",
+      "ok 4 ignores positional arguments; names come from the prompts"
+    ],
+    "failed": []
+  },
+  "scenarios": [
+    {
+      "case": "success",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": true,
+      "exit_status": 0,
+      "expected_status": 0,
+      "files_before": [],
+      "files_after": [
+        "index.html"
+      ],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ]
+    },
+    {
+      "case": "checkout-fails",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "checkout",
+      "git_stubbed": true,
+      "exit_status": 1,
+      "expected_status": null,
+      "files_before": [],
+      "files_after": [],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages"
+      ]
+    },
+    {
+      "case": "git-missing",
+      "args": [],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": false,
+      "exit_status": 127,
+      "expected_status": 127,
+      "files_before": [],
+      "files_after": [],
+      "git_calls": [],
+      "expected_git_calls": []
+    },
+    {
+      "case": "args-ignored",
+      "args": [
+        "ignored-user",
+        "ignored-repo"
+      ],
+      "stdin": "alice\nrepo1\n",
+      "stub_fail_on": "",
+      "git_stubbed": true,
+      "exit_status": 0,
+      "expected_status": 0,
+      "files_before": [],
+      "files_after": [
+        "index.html"
+      ],
+      "git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ],
+      "expected_git_calls": [
+        "stash",
+        "checkout -b gh-pages",
+        "add .",
+        "commit -a -m Initial commit",
+        "remote add origin https://github.com/alice/repo1.git",
+        "push -u origin gh-pages"
+      ]
+    }
+  ],
+  "integrity": {
+    "command": "./check_integrity.sh gh-pages",
+    "exit_status": 0,
+    "stdout": "All done",
+    "stderr": ""
+  },
+  "checkstyle": {
+    "command": "python3 ./scripts/checkstyle.py bin/git-gh-pages tests/git-gh-pages.bats",
+    "exit_status": 0,
+    "stdout": "\u001b[4mTOTAL ISSUES\u001b[0m\n\u001b[95mno-pwd-capture\u001b[0m: 0\n\u001b[95mno-test-double-equals\u001b[0m: 0\n\u001b[95mno-function-keyword\u001b[0m: 0\n\u001b[95mno-verbose-redirection\u001b[0m: 0\nGRAND TOTAL: 0\n\u001b[1m\u001b[93mNOTE:\u001b[0m Run \"./scripts/checkstyle.py --fix\" to automatically fix all issues (may need to run multiple times)"
+  },
+  "failures": []
+}

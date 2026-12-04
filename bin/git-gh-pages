@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+if ! command -v git > /dev/null 2>&1; then
+	echo 'git-gh-pages: git is required but was not found in PATH' >&2
+	exit 127
+fi
+
 echo 'setting up gh-pages'
 echo '-------------------'
  

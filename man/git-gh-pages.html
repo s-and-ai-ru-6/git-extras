@@ -81,21 +81,31 @@
 
 <p>  Create the GitHub Pages branch (gh-pages) with an initial dummy index.html file.</p>
 
+<p>  The command asks for your GitHub username and repository name, then runs these steps
+  in order: stash your uncommitted changes, create the gh-pages branch, write an
+  index.html containing "My Page", commit it, add a remote named origin pointing to
+  https://github.com/USERNAME/REPOSITORY.git, and push gh-pages to it. If any step
+  fails, the remaining steps are skipped. Your stashed changes stay in the stash.</p>
+
+<p>  Positional arguments are ignored; the names always come from the prompts. If git cannot be found on PATH, the command prints an error and exits with
+  status 127 before asking any questions.</p>
+
 <h2 id="EXAMPLES">EXAMPLES</h2>
 
 <pre><code>$ git gh-pages
 setting up gh-pages
-Removing ...
-[gh-pages (root-commit) 94f4b26] Initial commit
- 1 file changed, 1 insertion(+)
- create mode 100644 index.html
-Counting objects: 3, done.
-Writing objects: 100% (3/3), 232 bytes, done.
-Total 3 (delta 0), reused 0 (delta 0)
-To git@github.com:myuser/myrepository.git
+-------------------
+Tell me your github account username:
+myuser
+Now, tell me your repository name:
+myrepository
+...
+To https://github.com/myuser/myrepository.git
  * [new branch]      gh-pages -&gt; gh-pages
-Branch gh-pages set up to track remote branch gh-pages from origin.
-complete
+...
+Complete
+-------------------
+You can find your last changes in the stash!
 $
 </code></pre>
 
